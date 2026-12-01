@@ -6,7 +6,7 @@
 <title>Our team · OaklineLiving LTD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a calm, premium agency site for Shopify beginners
    IDEA a store being built plank by plank, like oak joinery: warm, solid, finished
@@ -14,23 +14,23 @@
    COLOUR cream ground, beige/sand fields, espresso ink, oak brown accent, sage support
    TYPE Plus Jakarta Sans 800 display + Inter text
    LAYOUT laptop: title across top, store picture beneath full width; phone: title, picture, buttons */
-:root{color-scheme:light dark;
---bg:light-dark(#f7f1e6,#1c1712);
---sand:light-dark(#ece1cd,#29221b);
---card:light-dark(#fffaf1,#241e18);
---ink:light-dark(#2b2118,#f3e9d9);
---soft:light-dark(#6b5a48,#c4b29b);
---line:light-dark(#dccdb4,#3d3329);
---oak:light-dark(#8a5a2b,#d9a466);
---oakd:light-dark(#6e4520,#e8b97f);
---sage:light-dark(#7c8a6a,#a3b38f);
---on:light-dark(#fffaf1,#1c1712)}
+:root{color-scheme:light;
+--bg:#efecdf;
+--sand:#e4dfca;
+--card:#ffffff;
+--ink:#1f1e12;
+--soft:#55523c;
+--line:#dcd6bd;
+--oak:#8a6d14;
+--oakd:#6e570f;
+--sage:#7c8a6a;
+--on:#ffffff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Manrope,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
 h2{font-size:clamp(30px,3.8vw,44px);font-weight:800}
 h3{font-size:19px;font-weight:700}
@@ -42,14 +42,14 @@ a{color:inherit}
 .inkb{background:var(--ink);color:var(--bg)}
 .lead{font-size:17px;color:var(--soft);max-width:60ch}
 .inkb .lead{color:color-mix(in srgb,var(--bg) 78%,transparent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Manrope,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .btn.pri{background:var(--oak);border-color:var(--oak);color:var(--on)}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.nav a:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font:800 19px "Plus Jakarta Sans",sans-serif;text-decoration:none;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--soft)}
 .nav a:hover{color:var(--ink);background:var(--sand)}
@@ -73,7 +73,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
 .steps div{padding:22px 22px 8px 0}
 .steps div+div{padding-left:22px;border-left:1px solid var(--line)}
-.steps b{display:block;font:800 15px "Plus Jakarta Sans",sans-serif;color:var(--oak);margin-bottom:10px}
+.steps b{display:block;font:800 15px Manrope,sans-serif;color:var(--oak);margin-bottom:10px}
 .steps p{color:var(--soft);margin-top:8px}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div:nth-child(3){padding-left:0;border-left:0}.steps div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.steps div,.steps div+div{padding-left:0;border-left:0}.steps div+div{border-top:1px solid var(--line)}}
@@ -115,7 +115,7 @@ form h3{grid-column:1/-1;font-size:24px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.w{grid-column:1/-1}
 label{font-weight:600;font-size:14px}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
 textarea{min-height:110px;resize:vertical}
 input[type=file]{padding:10px}
 .chk{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft)}
@@ -123,7 +123,7 @@ input[type=file]{padding:10px}
 form .btn{grid-column:1/-1}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.plan b{display:block;font:700 16px "Plus Jakarta Sans",sans-serif}
+.plan b{display:block;font:700 16px Manrope,sans-serif}
 .plan span{color:var(--soft);font-size:14px}
 @media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
 .shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(8px,1.5vw,16px);overflow:hidden}
@@ -131,7 +131,7 @@ form .btn{grid-column:1/-1}
 .shot figcaption{font-size:14px;color:var(--soft);padding:12px 6px 4px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-bottom:24px}
 .stats div{border-top:2px solid var(--oak);padding-top:10px}
-.stats b{display:block;font:800 clamp(26px,3vw,34px) "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.stats b{display:block;font:800 clamp(26px,3vw,34px) Manrope,sans-serif;white-space:nowrap}
 .stats span{color:var(--soft);font-size:14px}
 .ok{grid-column:1/-1;display:none;background:color-mix(in srgb,var(--sage) 22%,var(--card));border-radius:14px;padding:14px 16px;font-size:15px}
 .ok.show{display:block}
@@ -141,7 +141,7 @@ form .btn{grid-column:1/-1}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
 /* faq */
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:700 18px "Plus Jakarta Sans",sans-serif;position:relative}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:700 18px Manrope,sans-serif;position:relative}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:26px;color:var(--oak)}
 details[open] summary::after{content:"–"}
@@ -152,7 +152,7 @@ details p{padding:0 0 20px;color:var(--soft);max-width:70ch}
 .cta .btn{background:var(--on);border-color:var(--on);color:var(--oakd)}
 footer{background:var(--sand);padding:56px max(5vw,16px) 28px}
 .fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;max-width:1240px;margin:0 auto}
-.fcols h4{margin:0 0 12px;font:700 15px "Plus Jakarta Sans",sans-serif}
+.fcols h4{margin:0 0 12px;font:700 15px Manrope,sans-serif}
 .fcols a,.fcols span{display:block;color:var(--soft);text-decoration:none;padding:3px 0;font-size:15px}
 .fcols a:hover{color:var(--ink)}
 .copy{max-width:1240px;margin:36px auto 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -177,7 +177,7 @@ footer{background:var(--sand);padding:56px max(5vw,16px) 28px}
 .prole{color:var(--oak);font-weight:600;font-size:15px}
 .pmain h1{font-size:clamp(32px,4.5vw,48px)}
 .resp{border-left:3px solid var(--oak);padding-left:16px}
-.resp h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--soft);letter-spacing:0;margin-bottom:6px}
+.resp h2{font-size:15px;font-family:Manrope,sans-serif;font-weight:600;color:var(--soft);letter-spacing:0;margin-bottom:6px}
 .resp p{font-size:17px;max-width:65ch}
 .pbtns{display:flex;flex-wrap:wrap;gap:10px}
 .pbtns .btn{overflow-wrap:anywhere;text-align:left;border-radius:14px;height:auto;padding:10px 18px}
@@ -192,7 +192,7 @@ footer{background:var(--sand);padding:56px max(5vw,16px) 28px}
  <div class="bar">
   <a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="9" fill="var(--oak)"/><path d="M8 20c3-9 9-12 14-12-1 6-5 12-14 12z" fill="var(--on)"/><path d="M9 21l8-8" stroke="var(--oak)" stroke-width="1.6"/></svg>OaklineLiving</a>
   <nav class="nav" id="nav">
-   <a href="../#how">How it works</a><a href="../#services">Services</a><a href="../#results">Results</a><a href="./">Team</a><a href="../#careers">Careers</a><a href="../#faq">FAQ</a><a href="../#contact">Contact</a>
+   <a href="../#home">Home</a><a href="../#services">Services</a><a href="../#results">Results</a><a href="./">Team</a><a href="../#careers">Careers</a><a href="../#faq">FAQ</a><a href="../#contact">Contact</a>
   </nav>
   <button class="btn menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <a class="btn pri" href="../#contact">Start your store</a>
@@ -208,7 +208,7 @@ footer{background:var(--sand);padding:56px max(5vw,16px) 28px}
  <div class="fcols">
   <div><a class="logo" href="../#top" style="color:var(--ink);padding:0">OaklineLiving LTD</a><span style="margin-top:10px">Ecommerce growth for Shopify beginners. Registered in England &amp; Wales.</span><span id="freg"></span></div>
   <div><h4>Services</h4><a href="../#services">Store setup</a><a href="../#services">Product research</a><a href="../#services">Paid social ads</a><a href="../#services">Email marketing</a></div>
-  <div><h4>Company</h4><a href="../#how">How it works</a><a href="../#team">Team</a><a href="../#careers">Careers</a><a href="../#faq">FAQ</a></div>
+  <div><h4>Company</h4><a href="../#home">Home</a><a href="../#team">Team</a><a href="../#careers">Careers</a><a href="../#faq">FAQ</a></div>
   <div><h4>Contact</h4><div id="fcontact"></div></div>
  </div>
  <div class="copy"><span>© 2026 OaklineLiving LTD. All rights reserved.</span><span>oaklinelivingltd.com</span></div>

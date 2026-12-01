@@ -21,7 +21,7 @@ const svc=[
  ['brand','Brand and creative','Logo, branding, product images and scroll-stopping ad creatives.'],
  ['mail','Email marketing setup','Klaviyo abandoned cart flows, welcome sequences and regular campaigns.'],
  ['rocket','Full launch package','Store, products, ads and email in one done-for-you service.',1]];
-$('svcs').innerHTML=svc.map(s=>`<article class="svc${s[3]?' big':''}"><svg viewBox="0 0 48 48" fill="none" stroke="var(--oak)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p>${s[3]?'<a class="btn" style="border-color:var(--on);color:var(--on);margin-top:auto;align-self:flex-start" href="#contact">Get started</a>':''}</article>`).join('');
+$('svcs').innerHTML=svc.map(s=>`<article class="card svc${s[3]?' big':''}"><svg viewBox="0 0 48 48" fill="none" stroke="#8a6d14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p>${s[3]?'<a class="btn" href="#contact">Get started</a>':''}</article>`).join('');
 
 const faq=[
  ['Do I need any experience?','No. Oakline is built for complete beginners. We guide you from choosing a niche to your first sale and explain every step.'],
@@ -31,17 +31,12 @@ const faq=[
  ['Can I just pick one service?','Yes. You can book a single service such as store setup or ads, or choose the full launch package.']];
 $('faqs').innerHTML=faq.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
-// menu
-const m=$('menu'),nav=$('nav');
-m.addEventListener('click',()=>{const o=nav.classList.toggle('open');m.setAttribute('aria-expanded',o)});
-nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');m.setAttribute('aria-expanded','false')}});
-
 // editable sections
 const pal=[['#c99b64','#6e4520'],['#9fb08a','#2b2118'],['#e3bf6c','#4a3424'],['#d98c6a','#2b2118']];
 function renderTeam(t){
  const list=(t.members||[]).filter(x=>x&&x.name);
  $('teamg').innerHTML=list.map((x,i)=>OakTeam.card(x,i,'')).join('');
- $('team').hidden=!list.length;
+ const fp=$('facepics');if(fp)fp.innerHTML=list.filter(x=>x.photo).slice(0,4).map(x=>`<img src="${esc(encodeURI(x.photo).replace(/#/g,'%23'))}" alt="">`).join('');
 }
 const jsel=$('j-role');
 function renderJobs(j){
@@ -64,7 +59,7 @@ function renderSettings(s){
  $('freg').textContent=[s.company_number?`Company no. ${s.company_number}`:'',s.address||''].filter(Boolean).join(' · ');
  if(s.whatsapp)document.querySelectorAll('a.wa').forEach(a=>a.href=`https://wa.me/${digits(s.whatsapp)}`);
 }
-$('roles').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;jsel.value=b.dataset.r;$('jobf').scrollIntoView({behavior:'smooth',block:'start'})});
+$('roles').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;jsel.value=b.dataset.r;$('jobf').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 
 let settings=fallback.settings;
 const load=n=>fetch(`content/${n}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():fallback[n]).catch(()=>fallback[n]);
@@ -115,71 +110,43 @@ wire('jobf','Your application has been received. We review every application and
 wire('startf','We will reply within 24 hours with a plan for your store.','store');
 }
 
-// Smooth anchor scrolling that follows layout changes (lazy images, loaded content),
-// so menu links always land exactly on their section.
-(()=>{
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const off=()=>(document.querySelector('header')?.offsetHeight||64)+12;
- let anim=0;
- const stop=()=>cancelAnimationFrame(anim);
- function go(id,push){
-  const el=document.getElementById(id);if(!el)return false;stop();
-  const target=()=>Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-off(),document.documentElement.scrollHeight-innerHeight));
-  const settle=n=>{const d=target()-scrollY;if(Math.abs(d)>1&&n<30){scrollTo(0,scrollY+d)}if(n<30)anim=requestAnimationFrame(()=>settle(n+1))};
-  if(reduce.matches){scrollTo(0,target());settle(0)}
-  else{
-   const start=scrollY,t0=performance.now(),dur=Math.min(1000,Math.max(450,Math.abs(target()-start)*.3));
-   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-   const step=now=>{const p=Math.min(1,(now-t0)/dur);scrollTo(0,start+(target()-start)*ease(p));anim=requestAnimationFrame(p<1?step:()=>settle(0))};
-   anim=requestAnimationFrame(step);
-  }
-  if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
-  return true;
- }
- document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]');
-  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  const id=decodeURIComponent(a.getAttribute('href').slice(1));
-  if(id&&go(id,true))e.preventDefault();
- });
- ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
- addEventListener('popstate',()=>{const id=location.hash.slice(1);if(id)go(id,false);else{stop();scrollTo(0,0)}});
- addEventListener('load',()=>{const id=location.hash.slice(1);if(id)go(id,false)});
-})();
 
-// Phone: sticky action bar + team carousel dots
+// Pages: each menu option opens its own page (#home, #services, #results, #team, #careers, #faq, #contact)
 (()=>{
+ const pages=[...document.querySelectorAll('main>.page')].map(p=>p.id);
+ const alias={top:'home','':'home'};
+ const nav=document.getElementById('nav');
+ const header=document.querySelector('header.top');
+ const counted=new WeakSet();
+ const count=b=>{if(counted.has(b)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;counted.add(b);const txt=b.textContent;const m=txt.match(/[0-9][0-9,]*(\.[0-9]+)?/);if(!m)return;const num=parseFloat(m[0].replace(/,/g,''));const dec=m[1]?m[1].length-1:0;const pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length);const fmt=n=>pre+n.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec})+post;const t0=performance.now(),D=1300;const step=now=>{const p=Math.min(1,(now-t0)/D);b.textContent=p<1?fmt(num*(1-Math.pow(1-p,3))):txt;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ function show(){
+  let id=decodeURIComponent(location.hash.slice(1));id=alias[id]??id;
+  let target=null;
+  if(!pages.includes(id)){const el=document.getElementById(id);const pg=el&&el.closest('main>.page');if(pg){target=el;id=pg.id}else id='home'}
+  pages.forEach(p=>{const el=document.getElementById(p);el.classList.toggle('show',p===id);el.style.animation=target?'none':''});
+  nav.querySelectorAll('a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const on=nav.querySelector('a.on');if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:on.offsetLeft-nav.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});
+  if(target){window.scrollTo(0,0);const go=()=>window.scrollTo(0,target.getBoundingClientRect().top+scrollY-(header?.offsetHeight||70)-12);requestAnimationFrame(go);setTimeout(go,120);addEventListener('load',go,{once:true})}else window.scrollTo(0,0);
+  document.title=(id==='home'?'':(document.getElementById(id).getAttribute('aria-label')||id)+' · ')+'OaklineLiving LTD';
+  document.querySelectorAll('#'+id+' .stats b').forEach(count);
+  bar&&bar.classList.toggle('hide',id==='contact'||id==='careers');
+ }
+ // phone action bar
  const bar=document.createElement('div');bar.className='mbar';
- const wa=()=>document.querySelector('a[href^="https://wa.me/"]')?.getAttribute('href')||'#contact';
- bar.innerHTML='<a class="btn mwa" href="#contact">WhatsApp us</a><a class="btn pri" href="#contact">Start your store</a>';
- const w=bar.querySelector('.mwa');w.target='_blank';w.rel='noopener';
- const setWa=()=>{w.href=wa()};setWa();setTimeout(setWa,1500);
+ bar.innerHTML='<a class="btn mwa" href="#contact" target="_blank" rel="noopener">WhatsApp</a><a class="btn pri" href="#contact">Start your store</a>';
  document.body.append(bar);
- const hideFor=['contact','careers'].map(id=>document.getElementById(id)).filter(Boolean);
- const vis=new Set();
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));bar.classList.toggle('hide',vis.size>0)},{rootMargin:'0px 0px -30% 0px'});hideFor.forEach(s=>io.observe(s));const f=document.querySelector('footer');if(f){hideFor.push(f);io.observe(f)}}
+ const w=bar.querySelector('.mwa');
+ const setWa=()=>{const h=document.querySelector('#contacts a[href^="https://wa.me/"]')?.getAttribute('href');if(h)w.href=h;else w.removeAttribute('target')};
+ setWa();new MutationObserver(setWa).observe(document.getElementById('contacts'),{childList:true});
  document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))bar.classList.add('hide')});
- document.addEventListener('focusout',()=>{if(!vis.size)bar.classList.remove('hide')});
- const grid=document.getElementById('teamg');if(!grid)return;
+ document.addEventListener('focusout',()=>{const id=location.hash.slice(1);if(id!=='contact'&&id!=='careers')bar.classList.remove('hide')});
+ addEventListener('hashchange',show);show();
+ addEventListener('scroll',()=>header&&header.classList.toggle('scrolled',scrollY>8),{passive:true});
+ // team carousel dots (phones)
+ const grid=document.getElementById('teamg');
  const dots=document.createElement('div');dots.className='tdots';dots.setAttribute('aria-hidden','true');grid.after(dots);
+ const mark=()=>{const cards=[...grid.querySelectorAll('.mem')];if(!cards.length)return;let k=Math.round(grid.scrollLeft/((cards[1]?.offsetLeft||1)-(cards[0].offsetLeft)||1));if(grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-4)k=cards.length-1;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k))};
  const build=()=>{const n=grid.querySelectorAll('.mem').length;if(dots.childElementCount!==n)dots.innerHTML='<i></i>'.repeat(n);mark()};
- const mark=()=>{const cards=[...grid.querySelectorAll('.mem')];if(!cards.length)return;const x=grid.scrollLeft;let k=0,b=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-grid.offsetLeft-x-parseFloat(getComputedStyle(grid).paddingLeft)+0);if(d<b){b=d;k=i}});if(grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-4)k=cards.length-1;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k))};
  grid.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
  new MutationObserver(build).observe(grid,{childList:true});build();
-})();
-
-// Entrance + scroll-reveal animations, header shadow and counting stats
-(()=>{
- const header=document.querySelector('header');
- const onScroll=()=>header&&header.classList.toggle('scrolled',scrollY>8);
- addEventListener('scroll',onScroll,{passive:true});onScroll();
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
- document.documentElement.classList.add('anim');
- const count=el=>{const b=el.querySelector('b');if(!b||b.dataset.counted)return;b.dataset.counted=1;const txt=b.textContent;const m=txt.match(/[0-9][0-9,]*(\.[0-9]+)?/);if(!m)return;const num=parseFloat(m[0].replace(/,/g,''));const dec=m[1]?m[1].length-1:0;const pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length);const fmt=n=>pre+n.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec})+post;const t0=performance.now(),D=1400;const step=now=>{const p=Math.min(1,(now-t0)/D);b.textContent=p<1?fmt(num*(1-Math.pow(1-p,3))):txt;if(p<1)requestAnimationFrame(step)};b.textContent=fmt(0);requestAnimationFrame(step)};
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);if(e.target.matches('.stats>div'))count(e.target)}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
- const sel='.head,.steps>div,.svc,.why>div,.stats>div,.shot,.team,.tdots,.roles>.role,.plans>.plan,form,#faqs details,.cta,.split>div>h2,.split>div>.lead,.fcols>div';
- const seen=new WeakSet();
- const scan=()=>{const groups=new Map();document.querySelectorAll(sel).forEach(el=>{if(seen.has(el)||el.closest('.hero'))return;seen.add(el);el.classList.add('rv');const p=el.parentElement;const i=groups.get(p)||0;groups.set(p,i+1);el.style.setProperty('--d',Math.min(i,6)*80+'ms');io.observe(el)})};
- scan();
- let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;scan()})}).observe(document.body,{childList:true,subtree:true});
 })();

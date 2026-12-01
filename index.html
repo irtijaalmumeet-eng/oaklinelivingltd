@@ -4,413 +4,279 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OaklineLiving LTD</title>
+<meta name="description" content="OaklineLiving LTD builds, launches and grows Shopify stores for complete beginners. Store, products, ads and email, done for you by a UK-registered team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a calm, premium agency site for Shopify beginners
-   IDEA a store being built plank by plank, like oak joinery: warm, solid, finished
-   PICTURE an illustrated browser window of a new Shopify store with ad + email cards docked around it
-   COLOUR cream ground, beige/sand fields, espresso ink, oak brown accent, sage support
-   TYPE Plus Jakarta Sans 800 display + Inter text
-   LAYOUT laptop: title across top, store picture beneath full width; phone: title, picture, buttons */
-:root{color-scheme:light dark;
---bg:light-dark(#f7f1e6,#1c1712);
---sand:light-dark(#ece1cd,#29221b);
---card:light-dark(#fffaf1,#241e18);
---ink:light-dark(#2b2118,#f3e9d9);
---soft:light-dark(#6b5a48,#c4b29b);
---line:light-dark(#dccdb4,#3d3329);
---oak:light-dark(#8a5a2b,#d9a466);
---oakd:light-dark(#6e4520,#e8b97f);
---sage:light-dark(#7c8a6a,#a3b38f);
---on:light-dark(#fffaf1,#1c1712)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE calm, premium agency site for Shopify beginners
+   IDEA each menu option is its own page, like tabs in a well-made folder
+   PICTURE real results dashboard and real team photos
+   COLOUR stone ground, olive-gold accent, near-black ink
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT floating pill tabs on top, one page at a time, sticky action bar on phones */
+:root{color-scheme:light;--bg:#efecdf;--ink:#1f1e12;--mu:#55523c;--card:#fff;--acc:#8a6d14;--gold:#d3b35c;--line:#dcd6bd;--soft:#e4dfca}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:auto;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
-h2{font-size:clamp(30px,3.8vw,44px);font-weight:800}
-h3{font-size:19px;font-weight:700}
-p{margin:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
-.sandb{background:var(--sand)}
-.inkb{background:var(--ink);color:var(--bg)}
-.lead{font-size:17px;color:var(--soft);max-width:60ch}
-.inkb .lead{color:color-mix(in srgb,var(--bg) 78%,transparent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.btn.pri{background:var(--oak);border-color:var(--oak);color:var(--on)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.nav a:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
-/* nav */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font:800 19px "Plus Jakarta Sans",sans-serif;text-decoration:none;white-space:nowrap}
-.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--soft)}
-.nav a:hover{color:var(--ink);background:var(--sand)}
-.bar .btn{min-height:44px;padding:0 18px;font-size:15px}
-.menu{display:none}
-@media(max-width:900px){.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:8px 16px 16px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu{display:inline-flex;margin-left:auto}.bar>.btn.pri{display:none}}
-/* hero */
-.hero{padding-bottom:0}
-.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
-.htop .lead{margin-top:18px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:var(--soft)}
-.trust span{display:flex;align-items:center;gap:7px;white-space:nowrap}
-.trust span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage)}
-.stage{margin-top:clamp(32px,4vw,56px);background:var(--sand);border-radius:28px 28px 0 0;padding:clamp(16px,3vw,40px) clamp(12px,3vw,40px) 0;overflow:hidden}
-.stage svg{display:block;width:100%;height:auto}
-@media(max-width:760px){.htop{grid-template-columns:minmax(0,1fr)}}
-/* sections */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:40px}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-.steps div{padding:22px 22px 8px 0}
-.steps div+div{padding-left:22px;border-left:1px solid var(--line)}
-.steps b{display:block;font:800 15px "Plus Jakarta Sans",sans-serif;color:var(--oak);margin-bottom:10px}
-.steps p{color:var(--soft);margin-top:8px}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div:nth-child(3){padding-left:0;border-left:0}.steps div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.steps div,.steps div+div{padding-left:0;border-left:0}.steps div+div{border-top:1px solid var(--line)}}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.grid3{grid-template-columns:minmax(0,1fr)}}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.svc svg{width:48px;height:48px}
-.svc p{color:var(--soft)}
-.svc.big{background:var(--oak);border-color:var(--oak);color:var(--on)}
-.svc.big p{color:color-mix(in srgb,var(--on) 85%,transparent)}
-.svc.big svg *{stroke:var(--on)}
-.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:8px}
-.why div{border-top:1px solid color-mix(in srgb,var(--bg) 35%,transparent);padding-top:18px}
-.why h3{font-size:clamp(22px,2.4vw,28px)}
-.why p{margin-top:8px;color:color-mix(in srgb,var(--bg) 75%,transparent)}
-@media(max-width:860px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.why{grid-template-columns:minmax(0,1fr)}}
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:440px){.team{grid-template-columns:minmax(0,1fr)}}
-.mem{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.memlink{display:block;background:var(--sand)}
-.memph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
-.membody{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
-.mem small{display:block;color:var(--oak);font-weight:600;font-size:14px}
-.mem h3{font-size:20px}
-.memb{margin-top:auto;min-height:44px;font-size:15px;align-self:stretch;margin-top:14px}
-.note{font-size:13px;color:var(--soft);margin-top:16px}
-/* careers + forms */
-.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
-.roles{display:grid;gap:12px;margin-top:28px}
-.role{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.role span{color:var(--soft);font-size:14px}
-.role button{min-height:44px;font-size:14px;padding:0 16px}
-form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-form h3{grid-column:1/-1;font-size:24px}
-.f{display:flex;flex-direction:column;gap:6px}
-.f.w{grid-column:1/-1}
-label{font-weight:600;font-size:14px}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+p{margin:0}
+.w{max-width:1180px;margin:0 auto;padding-inline:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(31,30,18,.5)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--acc);color:#fff}.sec{background:var(--card);color:var(--ink)}.out{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.card{background:var(--card);border-radius:24px;padding:26px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.mu{color:var(--mu)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ph{padding:56px 0 30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ph h1{font-size:60px;font-weight:800;max-width:16ch}
+.ph p{color:var(--mu);font-size:18px;max-width:54ch}
+.stats>div b{display:block;font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats>div span{font-size:14px;color:var(--mu)}
+.dark{background:var(--ink);color:var(--bg)}.dark span,.dark .mu{color:#d3cda7}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s}
+header.top.scrolled{box-shadow:0 10px 24px -20px rgba(31,30,18,.6)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:2px;background:var(--card);border-radius:999px;padding:4px;font-size:15px;font-weight:600}
+.nav a{padding:10px 16px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.nav a:hover{background:var(--bg)}
+.nav a.on{background:var(--ink);color:var(--bg)}
+/* pages */
+.page{display:none;padding-bottom:88px}
+.page.show{display:block;animation:pin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:56px 0 40px}
+.hero h1{font-size:78px;font-weight:800;max-width:14ch;letter-spacing:-.045em;line-height:1}
+.faces{display:flex;align-items:center;gap:12px;text-decoration:none}
+.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 15%;border:3px solid var(--bg);background:var(--soft)}
+.faces img+img{margin-left:-12px}
+.svc{display:flex;flex-direction:column;gap:8px;transition:transform .3s,box-shadow .3s}
+.svc svg{width:40px;height:40px}
+.svc h3{font-size:20px;font-weight:800}
+.svc p{color:var(--mu)}
+.svc.big{background:var(--acc);color:#fff}.svc.big p{color:#f3e9cc}.svc.big svg *{stroke:#fff}
+.svc .btn{margin-top:auto;align-self:flex-start;background:#fff;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:32px}
+.steps h3{font-size:19px;font-weight:800;margin:6px 0}
+.steps p{color:var(--mu);font-size:15px}
+.shot{margin:14px 0 0;padding:12px}
+.shot img{display:block;width:100%;height:auto;border-radius:14px}
+.shot figcaption{font-size:14px;color:var(--mu);padding:10px 6px 2px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding:28px 32px}
+.next h3{font-size:24px;font-weight:800}
+.next .btn{background:var(--gold);color:var(--ink)}
+/* team cards (from team-shared.js) */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mem{background:var(--card);border-radius:24px;padding:14px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.memlink{display:block;border-radius:18px;overflow:hidden;background:var(--soft)}
+.memph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.membody{padding:16px 8px 6px;display:flex;flex-direction:column;gap:4px;flex:1}
+.membody small{color:var(--acc);font-weight:700;font-size:14px}
+.membody h3{font-size:22px;font-weight:800}
+.memb{margin-top:12px;background:var(--bg);color:var(--ink);align-self:stretch}
+.tdots{display:none}
+@media(hover:hover){.svc:hover,.mem:hover{transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(31,30,18,.55)}.mem:hover .memph{transform:scale(1.04)}}
+/* contact rows (from site.js) */
+.roles{display:grid;gap:10px}
+.role{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border-radius:20px;padding:16px 20px}
+.role span{color:var(--mu);font-size:14px}
+.role .btn{min-height:44px;padding:0 20px;background:var(--acc);color:#fff}
+/* forms */
+form.card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:30px}
+form h3{grid-column:1/-1;font-size:24px;font-weight:800}
+.f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1;max-width:none;margin:0;padding-inline:0}
+label{font-size:14px;font-weight:700}
+input,select,textarea{width:100%;font:16px Manrope,sans-serif;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:48px;color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
 input[type=file]{padding:10px}
-.chk{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft)}
-.chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:var(--oak)}
+.chk{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;color:var(--mu)}
+.chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:var(--acc)}
 form .btn{grid-column:1/-1}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.plan b{display:block;font:700 16px "Plus Jakarta Sans",sans-serif}
-.plan span{color:var(--soft);font-size:14px}
-@media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
-.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(8px,1.5vw,16px);overflow:hidden}
-.shot img{display:block;width:100%;height:auto;border-radius:14px}
-.shot figcaption{font-size:14px;color:var(--soft);padding:12px 6px 4px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-bottom:24px}
-.stats div{border-top:2px solid var(--oak);padding-top:10px}
-.stats b{display:block;font:800 clamp(26px,3vw,34px) "Plus Jakarta Sans",sans-serif;white-space:nowrap}
-.stats span{color:var(--soft);font-size:14px}
-.ok{grid-column:1/-1;display:none;background:color-mix(in srgb,var(--sage) 22%,var(--card));border-radius:14px;padding:14px 16px;font-size:15px}
+.ok{grid-column:1/-1;display:none;background:#efe6c4;border-radius:14px;padding:14px 16px;font-size:15px}
 .ok.show{display:block}
-.err{color:#b4432c;font-size:13px;display:none}
-.f.bad .err{display:block}
-.f.bad input,.f.bad select,.f.bad textarea{border-color:#b4432c}
-@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.err{color:#a3361f;font-size:13px;display:none}
+.f.bad .err{display:block}.f.bad input,.f.bad select,.f.bad textarea{border-color:#a3361f}
 /* faq */
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:700 18px "Plus Jakarta Sans",sans-serif;position:relative}
+details{background:var(--card);border-radius:18px;padding:0 22px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:26px;color:var(--oak)}
+summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
-details p{padding:0 0 20px;color:var(--soft);max-width:70ch}
-/* cta + footer */
-.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--oak);color:var(--on);border-radius:28px;padding:clamp(28px,4vw,56px)}
-.cta p{margin-top:10px;color:color-mix(in srgb,var(--on) 85%,transparent)}
-.cta .btn{background:var(--on);border-color:var(--on);color:var(--oakd)}
-footer{background:var(--sand);padding:56px max(5vw,16px) 28px}
-.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;max-width:1240px;margin:0 auto}
-.fcols h4{margin:0 0 12px;font:700 15px "Plus Jakarta Sans",sans-serif}
-.fcols a,.fcols span{display:block;color:var(--soft);text-decoration:none;padding:3px 0;font-size:15px}
-.fcols a:hover{color:var(--ink)}
-.copy{max-width:1240px;margin:36px auto 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.float{animation:fl 6s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
-
-/* phone layout */
+details p{padding-bottom:20px;color:var(--mu)}
+/* footer */
+footer{background:var(--ink);color:#d3cda7;padding:48px 0 28px;font-size:15px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.fcols h4{margin:0 0 10px;color:var(--bg);font-size:15px}
+.fcols a,.fcols span{display:block;color:#d3cda7;text-decoration:none;padding:3px 0}
+.fcols a:hover{color:#fff}
+.copy{margin-top:32px;padding-top:16px;border-top:1px solid #3a3824;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mbar{display:none}
-@media(max-width:600px){
- .band{padding-block:44px}
- .head{margin-bottom:24px;gap:12px}
- h2{font-size:clamp(27px,7.6vw,34px)}
- .lead{font-size:16px}
- .grid3{gap:10px}
- .svc{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:16px;border-radius:16px;align-items:start}
- .svc svg{width:36px;height:36px;grid-row:span 2}
- .svc h3{font-size:17px}
- .svc p{font-size:14.5px;line-height:1.5}
- .svc .btn{grid-column:1/-1;margin-top:10px!important;align-self:stretch!important}
- .team{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);margin-inline:calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+@media(max-width:820px){
+ header.top{padding-bottom:10px}
+ .bar{flex-wrap:wrap;row-gap:10px;padding-bottom:0}
+ .bar .out{min-height:40px;padding:0 16px;font-size:14px}
+ .nav{order:3;flex:1 0 100%;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;box-shadow:0 10px 24px -14px rgba(31,30,18,.45)}
+ .nav::-webkit-scrollbar{display:none}
+ .nav a{flex:none;scroll-snap-align:center;padding:11px 16px}
+ .hero{padding-top:36px}.hero h1{font-size:42px}.hero p{font-size:16px!important}
+ .ph{padding-top:36px}.ph h1{font-size:40px}.ph p{font-size:16px}
+ .g2,.g3,.split{grid-template-columns:minmax(0,1fr)!important}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats>div{padding:18px}.stats>div b{font-size:24px}
+ .steps{grid-template-columns:minmax(0,1fr);padding:24px}
+ .team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:0 24px 8px;scrollbar-width:none}
  .team::-webkit-scrollbar{display:none}
- .mem{flex:0 0 min(78%,300px);scroll-snap-align:start}
- .memph{aspect-ratio:5/4}
- .membody{padding:14px 16px 16px;gap:4px}
- .mem h3{font-size:18px}
- .memb{margin-top:10px}
+ .team .mem{flex:0 0 80%;scroll-snap-align:start}
  .tdots{display:flex;justify-content:center;gap:8px;margin-top:12px}
- .tdots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
- .tdots i.on{background:var(--oak);width:20px;border-radius:4px}
- form{padding:18px;gap:12px;border-radius:20px}
- .role{padding:14px 16px}
- body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
- .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s ease}
- .mbar .btn{flex:1;min-height:48px;padding:0 12px;font-size:15px}
- .mbar.hide{transform:translateY(110%)}
+ .tdots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:width .2s,background .2s}
+ .tdots i.on{background:var(--acc);width:20px;border-radius:4px}
+ form.card{grid-template-columns:minmax(0,1fr);padding:22px}
+ .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:8px;padding:8px;border-radius:999px;background:var(--card);box-shadow:0 10px 30px -14px rgba(31,30,18,.55);z-index:30;transition:transform .25s}
+ .mbar.hide{transform:translateY(160%)}
+ .mbar .btn{flex:1;padding:0 10px}
+ .mbar .mwa{background:var(--bg);color:var(--ink)}
+ body{padding-bottom:84px}
 }
-@media(min-width:601px){.tdots{display:none}}
-
-/* animations */
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.anim .hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.anim .htop .lead{animation:rise .9s .12s cubic-bezier(.2,.7,.2,1) both}
-.anim .htop .ctas{animation:rise .9s .22s cubic-bezier(.2,.7,.2,1) both}
-.anim .hero .trust{animation:rise .9s .32s cubic-bezier(.2,.7,.2,1) both}
-.anim .hero .stage{animation:rise 1.1s .42s cubic-bezier(.2,.7,.2,1) both}
-.anim .rv{opacity:0;translate:0 28px;transition:opacity .75s cubic-bezier(.2,.7,.2,1),translate .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
-.anim .rv.in{opacity:1;translate:0 0}
-.btn{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease}
-.btn:hover{box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ink) 55%,transparent)}
-.btn:active{transform:translateY(0) scale(.98)}
-.svc,.mem,.role,.plan,.shot{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
-@media(hover:hover){.svc:hover,.mem:hover,.plan:hover{transform:translateY(-5px);box-shadow:0 18px 36px -22px color-mix(in srgb,var(--ink) 60%,transparent);border-color:var(--oak)}.role:hover{border-color:var(--oak)}.memph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.mem:hover .memph{transform:scale(1.04)}.memlink{overflow:hidden}}
-header{transition:box-shadow .3s ease}
-header.scrolled{box-shadow:0 8px 24px -18px color-mix(in srgb,var(--ink) 60%,transparent)}
-.stats b{font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:reduce){.anim .rv{opacity:1;translate:none;transition:none}.anim .hero *{animation:none!important}.svc,.mem,.plan,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.page.show{animation:none}.btn,.svc,.mem,.memph{transition:none}}
 </style>
 </head>
 <body>
-<header>
- <div class="bar">
-  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="9" fill="var(--oak)"/><path d="M8 20c3-9 9-12 14-12-1 6-5 12-14 12z" fill="var(--on)"/><path d="M9 21l8-8" stroke="var(--oak)" stroke-width="1.6"/></svg>OaklineLiving</a>
-  <nav class="nav" id="nav">
-   <a href="#how">How it works</a><a href="#services">Services</a><a href="#results">Results</a><a href="#team">Team</a><a href="#careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
-  </nav>
-  <button class="btn menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <a class="btn pri" href="#contact">Start your store</a>
- </div>
-</header>
 
-<main id="top">
-<section class="band hero">
- <div class="wrap">
-  <div class="htop">
-   <h1>Start your Shopify store from zero to first sales.</h1>
-   <div>
-    <p class="lead">We build, launch and grow Shopify stores for complete beginners. Store, products, ads and email, done for you by a UK-registered team.</p>
-    <div class="ctas"><a class="btn pri" href="#contact">Start your store</a><a class="btn" href="#careers">Join our team</a></div>
-   </div>
-  </div>
-  <div class="trust"><span>Registered in England &amp; Wales</span><span>Onboarding in under 7 days</span><span>Full access to your ad accounts</span><span>Reply within 24 hours</span></div>
-  <div class="stage" aria-label="Illustration of a new Shopify store with ad and email cards">
-   <svg viewBox="0 0 1160 430" role="img">
-    <defs>
-     <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6cfa9"/><stop offset="1" stop-color="#c99b64"/></linearGradient>
-     <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c3a6"/><stop offset="1" stop-color="#8c9a78"/></linearGradient>
-    </defs>
-    <!-- browser -->
-    <rect x="190" y="18" width="780" height="420" rx="18" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
-    <rect x="190" y="18" width="780" height="44" rx="18" fill="var(--bg)"/><rect x="190" y="44" width="780" height="18" fill="var(--bg)"/>
-    <circle cx="216" cy="40" r="6" fill="#d98c6a"/><circle cx="236" cy="40" r="6" fill="#e3bf6c"/><circle cx="256" cy="40" r="6" fill="#9fb08a"/>
-    <rect x="300" y="29" width="360" height="22" rx="11" fill="var(--sand)"/><text x="318" y="45" font-family="Inter" font-size="13" fill="var(--soft)">yourbrand.myshopify.com</text>
-    <!-- store nav -->
-    <text x="226" y="98" font-family="Plus Jakarta Sans" font-weight="800" font-size="20" fill="var(--ink)">Your Brand</text>
-    <g font-family="Inter" font-size="13" fill="var(--soft)"><text x="620" y="96">Shop</text><text x="680" y="96">About</text><text x="748" y="96">Contact</text></g>
-    <rect x="840" y="80" width="100" height="28" rx="14" fill="var(--ink)"/><text x="890" y="99" text-anchor="middle" font-family="Inter" font-weight="600" font-size="12" fill="var(--bg)">Cart (2)</text>
-    <!-- banner -->
-    <rect x="226" y="124" width="708" height="130" rx="14" fill="url(#g1)"/>
-    <text x="256" y="178" font-family="Plus Jakarta Sans" font-weight="800" font-size="28" fill="#2b2118">New season collection</text>
-    <rect x="256" y="200" width="120" height="34" rx="17" fill="#2b2118"/><text x="316" y="222" text-anchor="middle" font-family="Inter" font-weight="600" font-size="13" fill="#f7f1e6">Shop now</text>
-    <circle cx="820" cy="190" r="52" fill="#f3e4c8"/><rect x="790" y="160" width="60" height="70" rx="12" fill="#8a5a2b"/><rect x="800" y="150" width="40" height="16" rx="6" fill="#6e4520"/>
-    <!-- products -->
-    <g id="prod">
-     <rect width="164" height="150" rx="12" fill="var(--sand)"/>
-     <rect x="52" y="28" width="60" height="62" rx="12" fill="url(#g2)"/>
-     <rect x="14" y="108" width="100" height="10" rx="5" fill="var(--soft)" opacity=".5"/>
-     <rect x="14" y="126" width="54" height="10" rx="5" fill="var(--oak)"/>
-    </g>
-    <use href="#prod" x="226" y="274"/><use href="#prod" x="408" y="274"/><use href="#prod" x="590" y="274"/><use href="#prod" x="772" y="274"/>
-    <!-- ad card -->
-    <g class="float">
-     <rect x="16" y="130" width="230" height="190" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
-     <circle cx="44" cy="160" r="13" fill="var(--oak)"/><text x="66" y="157" font-family="Inter" font-weight="600" font-size="13" fill="var(--ink)">Your Brand</text><text x="66" y="173" font-family="Inter" font-size="11" fill="var(--soft)">Sponsored</text>
-     <rect x="30" y="186" width="202" height="88" rx="10" fill="url(#g1)"/><rect x="104" y="204" width="52" height="54" rx="10" fill="#8a5a2b"/>
-     <rect x="30" y="284" width="96" height="24" rx="12" fill="var(--ink)"/><text x="78" y="300" text-anchor="middle" font-family="Inter" font-weight="600" font-size="11" fill="var(--bg)">Shop now</text>
-     <text x="226" y="301" text-anchor="end" font-family="Inter" font-size="11" fill="var(--soft)">Meta · TikTok</text>
-    </g>
-    <!-- email card -->
-    <g class="float" style="animation-delay:-3s">
-     <rect x="914" y="150" width="230" height="170" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
-     <text x="934" y="180" font-family="Plus Jakarta Sans" font-weight="700" font-size="14" fill="var(--ink)">Email flows</text>
-     <g font-family="Inter" font-size="12" fill="var(--ink)">
-      <rect x="934" y="196" width="190" height="30" rx="10" fill="var(--sand)"/><circle cx="950" cy="211" r="5" fill="var(--sage)"/><text x="964" y="215">Welcome series</text>
-      <rect x="934" y="234" width="190" height="30" rx="10" fill="var(--sand)"/><circle cx="950" cy="249" r="5" fill="var(--sage)"/><text x="964" y="253">Abandoned cart</text>
-      <rect x="934" y="272" width="190" height="30" rx="10" fill="var(--sand)"/><circle cx="950" cy="287" r="5" fill="var(--oak)"/><text x="964" y="291">Weekly campaign</text>
-     </g>
-    </g>
-   </svg>
-  </div>
- </div>
-</section>
+<header class="top"><div class="w bar">
+<a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6d14" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 19c3-10 9-13 14-13-1 7-6 13-14 13z"/><path d="M6 18l8-8"/></svg>OaklineLiving</a>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="#home">Home</a><a href="#services">Services</a><a href="#results">Results</a><a href="#team">Team</a><a href="#careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+</nav>
+<a class="btn out" href="#contact" style="min-height:44px;padding:0 20px">Contact</a>
+</div></header>
 
-<section class="band sandb" id="how">
- <div class="wrap">
-  <div class="head"><h2>From first call to first sale</h2><p class="lead">A clear path for beginners. You always know what happens next and who is doing it.</p></div>
-  <div class="steps">
-   <div><b>Step one</b><h3>Free strategy call</h3><p>We talk about what you want to sell, your budget and your goals, then agree a plan.</p></div>
-   <div><b>Step two</b><h3>Store and products</h3><p>We research winning products and build your Shopify store, ready to take payments.</p></div>
-   <div><b>Step three</b><h3>Launch ads</h3><p>We create your ad creatives and launch campaigns on Facebook, Instagram and TikTok.</p></div>
-   <div><b>Step four</b><h3>Grow and scale</h3><p>Email flows bring buyers back, and we scale the ads that work using real data.</p></div>
-  </div>
- </div>
-</section>
+<main>
 
-<section class="band" id="services">
- <div class="wrap">
-  <div class="head"><h2>Everything your store needs</h2><p class="lead">Pick a single service or let us handle the whole launch for you.</p></div>
-  <div class="grid3" id="svcs"></div>
- </div>
-</section>
+<section class="page" id="home" aria-label="Home"><div class="w">
+<div class="hero">
+<span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:#b8952e"></span>Taking 4 new stores this month</span>
+<h1>Launch a Shopify store that actually sells.</h1>
+<p class="mu" style="font-size:19px;max-width:50ch">Store, products, ads and email, done for you by a UK-registered team. Built for complete beginners.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn pri" href="#contact">Book a free strategy call</a><a class="btn sec" href="#results">See real results</a></div>
+<a class="faces" href="#team" id="faces"><span style="display:flex" id="facepics"></span><span class="mu" style="font-size:14px;font-weight:600">Real people. Reply within 24 hours.</span></a>
+</div>
+<div class="g4 stats">
+<div class="card"><b>£2,449.99</b><span>total sales, up 45%</span></div>
+<div class="card"><b>70</b><span>orders, up 31%</span></div>
+<div class="card"><b>1,369</b><span>sessions, up 28%</span></div>
+<div class="card dark"><b>5.11%</b><span>conversion rate</span></div>
+</div>
+<div class="g3" style="margin-top:14px">
+<a class="card" href="#services" style="text-decoration:none"><div class="eyebrow">Services</div><h3 style="font-size:22px;font-weight:800;margin:8px 0">Everything your store needs</h3><p class="mu">Store, products, ads, branding and email.</p><p style="margin-top:14px;font-weight:700;color:var(--acc)">See services →</p></a>
+<a class="card" href="#team" style="text-decoration:none"><div class="eyebrow">Team</div><h3 style="font-size:22px;font-weight:800;margin:8px 0">Meet the people behind it</h3><p class="mu">The team who build, launch and grow your store.</p><p style="margin-top:14px;font-weight:700;color:var(--acc)">Meet the team →</p></a>
+<a class="card" href="#contact" style="text-decoration:none;background:var(--acc);color:#fff"><div class="eyebrow" style="color:#f3e3b2">Get started</div><h3 style="font-size:22px;font-weight:800;margin:8px 0">Your store could be live next week</h3><p style="color:#f3e9cc">Onboarding takes under 7 days.</p><p style="margin-top:14px;font-weight:700">Book a free call →</p></a>
+</div>
+</div></section>
 
-<section class="band inkb">
- <div class="wrap">
-  <div class="head"><h2>Why beginners choose Oakline</h2><p class="lead">We built Oakline to help everyday people launch real Shopify businesses with no experience and no existing revenue.</p></div>
-  <div class="why">
-   <div><h3>UK registered</h3><p>A real limited company registered in England &amp; Wales.</p></div>
-   <div><h3>Data-driven</h3><p>Every decision on products and ads is based on numbers, not guesses.</p></div>
-   <div><h3>You own it all</h3><p>Full access to your store, ad accounts and analytics from day one.</p></div>
-   <div><h3>Fast start</h3><p>Onboarding is done in under 7 days, so you launch sooner.</p></div>
-  </div>
- </div>
-</section>
+<section class="page" id="services" aria-label="Services"><div class="w">
+<div class="ph"><span class="eyebrow">Services</span><h1>Everything your store needs</h1><p>Pick a single service or let us handle the whole launch for you.</p></div>
+<div class="g3" id="svcs"></div>
+<h2 id="how" style="font-size:36px;font-weight:800;margin:56px 0 18px">How it works</h2>
+<div class="card steps">
+<div><div class="eyebrow">Step 1</div><h3>Free strategy call</h3><p>We talk about what you want to sell, your budget and your goals, then agree a plan.</p></div>
+<div><div class="eyebrow">Step 2</div><h3>Store and products</h3><p>We research winning products and build your Shopify store, ready to take payments.</p></div>
+<div><div class="eyebrow">Step 3</div><h3>Launch ads</h3><p>We create your ad creatives and launch campaigns on Facebook, Instagram and TikTok.</p></div>
+<div><div class="eyebrow">Step 4</div><h3>Grow and scale</h3><p>Email flows bring buyers back, and we scale the ads that work using real data.</p></div>
+</div>
+<div class="card next dark"><div><h3>Not sure which service you need?</h3><span>We'll recommend a plan on a free call.</span></div><a class="btn" href="#contact">Book a free call</a></div>
+</div></section>
 
-<section class="band" id="results">
- <div class="wrap">
-  <div class="head"><h2>Real results from a store we run</h2><p class="lead">A live Shopify dashboard from 1 May to 5 June 2025, compared with the previous period.</p></div>
-  <div class="stats">
-   <div><b>£2,449.99</b><span>Total sales, up 45%</span></div>
-   <div><b>70</b><span>Orders, up 31%</span></div>
-   <div><b>1,369</b><span>Sessions, up 28%</span></div>
-   <div><b>5.11%</b><span>Conversion rate, up 18%</span></div>
-  </div>
-  <figure class="shot"><img src="results.webp" width="1932" height="814" alt="Shopify dashboard showing 1,369 sessions, £2,449.99 total sales, 70 orders and 5.11% conversion rate from 1 May to 5 June 2025" loading="lazy"><figcaption>Shopify admin screenshot, 1 May – 5 June 2025.</figcaption></figure>
- </div>
-</section>
+<section class="page" id="results" aria-label="Results"><div class="w">
+<div class="ph"><span class="eyebrow">Results</span><h1>Real results from a store we run</h1><p>A live Shopify dashboard from 1 May to 5 June 2025, compared with the previous period.</p></div>
+<div class="g4 stats">
+<div class="card"><b>£2,449.99</b><span>total sales, up 45%</span></div>
+<div class="card"><b>70</b><span>orders, up 31%</span></div>
+<div class="card"><b>1,369</b><span>sessions, up 28%</span></div>
+<div class="card dark"><b>5.11%</b><span>conversion rate, up 18%</span></div>
+</div>
+<figure class="card shot"><img src="results.webp" width="1932" height="814" alt="Shopify dashboard showing 1,369 sessions, £2,449.99 total sales, 70 orders and 5.11% conversion rate from 1 May to 5 June 2025" loading="lazy"><figcaption>Shopify admin screenshot, 1 May – 5 June 2025.</figcaption></figure>
+<div class="card next dark"><div><h3>Want results like these?</h3><span>Start with a free strategy call.</span></div><a class="btn" href="#contact">Start your store</a></div>
+</div></section>
 
-<section class="band sandb" id="team">
- <div class="wrap">
-  <div class="head"><h2>Meet the team</h2><p class="lead">The people who build, launch and grow your store.</p></div>
-  <div class="team" id="teamg"></div>
-  <p class="note"><a href="team/">See the full team →</a></p>
- </div>
-</section>
+<section class="page" id="team" aria-label="Team"><div class="w">
+<div class="ph"><span class="eyebrow">Team</span><h1>Meet the team</h1><p>The people who build, launch and grow your store. Tap anyone to see their profile and contact them directly.</p></div>
+<div class="team" id="teamg"></div>
+</div></section>
 
-<section class="band" id="careers">
- <div class="wrap split">
-  <div>
-   <h2>Work with us</h2>
-   <p class="lead" style="margin-top:16px">We are growing and looking for people who love ecommerce. Remote-friendly roles, flexible hours and real client work from week one.</p>
-   <div class="roles" id="roles"></div>
-   <h3 style="margin-top:32px;font-size:20px">Questions about a role? Contact us</h3>
-   <div class="roles" id="ccontacts" style="margin-top:14px"></div>
-  </div>
-  <form id="jobf" name="job-application" action="https://formsubmit.co/irtijaalmumeet@oaklinelivingltd.com" method="POST" enctype="multipart/form-data" novalidate>
-   <input type="hidden" name="_subject" value="New job application – Oakline website"><input type="hidden" name="_next" value="https://oaklinelivingltd.com/?sent=job#careers"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-   <h3>Apply for a role</h3>
-   <div class="f"><label for="j-name">Full name</label><input id="j-name" name="name" required autocomplete="name"><span class="err">Please enter your name.</span></div>
-   <div class="f"><label for="j-email">Email</label><input id="j-email" name="email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div>
-   <div class="f"><label for="j-phone">Phone or WhatsApp</label><input id="j-phone" name="phone" type="tel" autocomplete="tel"></div>
-   <div class="f"><label for="j-role">Role</label><select id="j-role" name="role" required><option value="">Choose a role</option></select><span class="err">Please choose a role.</span></div>
-   <div class="f"><label for="j-loc">Country / city</label><input id="j-loc" name="location"></div>
-   <div class="f"><label for="j-exp">Experience</label><select id="j-exp" name="experience"><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>5+ years</option></select></div>
-   <div class="f w"><label for="j-link">Portfolio or LinkedIn link</label><input id="j-link" name="link" type="url" placeholder="https://"></div>
-   <div class="f w"><label for="j-cv">CV (PDF or Word)</label><input id="j-cv" name="cv" type="file" accept=".pdf,.doc,.docx"></div>
-   <div class="f w"><label for="j-msg">Why do you want to join Oakline?</label><textarea id="j-msg" name="message"></textarea></div>
-   <label class="chk"><input type="checkbox" id="j-ok" name="consent" value="yes" required>I agree that OaklineLiving LTD may store my details to review my application.</label>
-   <button class="btn pri" type="submit">Send application</button>
-   <div class="ok" role="status"></div>
-  </form>
- </div>
-</section>
+<section class="page" id="careers" aria-label="Careers"><div class="w">
+<div class="ph"><span class="eyebrow">Careers</span><h1>Work with us</h1><p>We are growing and looking for people who love ecommerce. Remote-friendly roles, flexible hours and real client work from week one.</p></div>
+<div class="g2 split" style="align-items:start">
+<div>
+<div class="roles" id="roles"></div>
+<h3 style="margin:28px 0 14px;font-size:20px;font-weight:800">Questions about a role? Contact us</h3>
+<div class="roles" id="ccontacts"></div>
+</div>
+<form class="card" id="jobf" name="job-application" action="https://formsubmit.co/irtijaalmumeet@oaklinelivingltd.com" method="POST" enctype="multipart/form-data" novalidate>
+<input type="hidden" name="_subject" value="New job application – Oakline website"><input type="hidden" name="_next" value="https://oaklinelivingltd.com/?sent=job#careers"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<h3>Apply for a role</h3>
+<div class="f"><label for="j-name">Full name</label><input id="j-name" name="name" required autocomplete="name"><span class="err">Please enter your name.</span></div>
+<div class="f"><label for="j-email">Email</label><input id="j-email" name="email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div>
+<div class="f"><label for="j-phone">Phone or WhatsApp</label><input id="j-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="f"><label for="j-role">Role</label><select id="j-role" name="role" required><option value="">Choose a role</option></select><span class="err">Please choose a role.</span></div>
+<div class="f"><label for="j-loc">Country / city</label><input id="j-loc" name="location"></div>
+<div class="f"><label for="j-exp">Experience</label><select id="j-exp" name="experience"><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>5+ years</option></select></div>
+<div class="f w"><label for="j-link">Portfolio or LinkedIn link</label><input id="j-link" name="link" type="url" placeholder="https://"></div>
+<div class="f w"><label for="j-cv">CV (PDF or Word)</label><input id="j-cv" name="cv" type="file" accept=".pdf,.doc,.docx"></div>
+<div class="f w"><label for="j-msg">Why do you want to join Oakline?</label><textarea id="j-msg" name="message"></textarea></div>
+<label class="chk"><input type="checkbox" id="j-ok" name="consent" value="yes" required>I agree that OaklineLiving LTD may store my details to review my application.</label>
+<button class="btn pri" type="submit">Send application</button>
+<div class="ok" role="status"></div>
+</form>
+</div>
+</div></section>
 
-<section class="band sandb" id="faq">
- <div class="wrap split">
-  <div><h2>Before you start</h2><p class="lead" style="margin-top:16px">Common questions from new store owners. Still unsure? Message us on WhatsApp.</p></div>
-  <div id="faqs"></div>
- </div>
-</section>
+<section class="page" id="faq" aria-label="FAQ"><div class="w" style="max-width:840px">
+<div class="ph"><span class="eyebrow">FAQ</span><h1>Before you start</h1><p>Common questions from new store owners.</p></div>
+<div id="faqs"></div>
+<div class="card next dark"><div><h3>Still have a question?</h3><span>Message us on WhatsApp and we'll reply within 24 hours.</span></div><a class="btn wa" href="#contact" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+</div></section>
 
-<section class="band" id="contact">
- <div class="wrap split">
-  <div>
-   <h2>Ready to start your store?</h2>
-   <p class="lead" style="margin-top:16px">Tell us what you want to sell and your budget. We reply within 24 hours with a plan.</p>
-   <div class="roles" id="contacts"></div>
-  </div>
-  <form id="startf" name="start-store" action="https://formsubmit.co/irtijaalmumeet@oaklinelivingltd.com" method="POST" novalidate>
-   <input type="hidden" name="_subject" value="New store enquiry – Oakline website"><input type="hidden" name="_next" value="https://oaklinelivingltd.com/?sent=store#contact"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-   <h3>Start your store</h3>
-   <div class="f"><label for="s-name">Full name</label><input id="s-name" name="s-name" required autocomplete="name"><span class="err">Please enter your name.</span></div>
-   <div class="f"><label for="s-email">Email</label><input id="s-email" name="s-email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div>
-   <div class="f"><label for="s-phone">Phone</label><input id="s-phone" name="s-phone" type="tel" autocomplete="tel"></div>
-   <div class="f"><label for="s-store">Do you have a store?</label><select id="s-store" name="s-store"><option>No, starting from zero</option><option>Yes, I have a Shopify store</option><option>Yes, on another platform</option></select></div>
-   <div class="f w"><label for="s-sell">What do you want to sell?</label><input id="s-sell" name="s-sell" placeholder="e.g. home décor, pet products, not sure yet"></div>
-   <div class="f w"><label for="s-budget">Monthly budget</label><select id="s-budget" name="s-budget"><option>Under £500</option><option>£500 – £1,000</option><option>£1,000 – £3,000</option><option>£3,000+</option></select></div>
-   <button class="btn pri" type="submit">Send enquiry</button>
-   <div class="ok" role="status"></div>
-  </form>
- </div>
- <div class="wrap" style="margin-top:clamp(48px,6vw,88px)">
-  <div class="cta"><div><h2>Your store could be live next week.</h2><p>Onboarding takes under 7 days. Book your free call today.</p></div><a class="btn wa" href="https://wa.me/393509186568">Message us on WhatsApp</a></div>
- </div>
-</section>
+<section class="page" id="contact" aria-label="Contact"><div class="w">
+<div class="ph"><span class="eyebrow">Contact</span><h1>Ready to start your store?</h1><p>Tell us what you want to sell and your budget. We reply within 24 hours with a plan.</p></div>
+<div class="g2 split" style="align-items:start">
+<div class="roles" id="contacts"></div>
+<form class="card" id="startf" name="start-store" action="https://formsubmit.co/irtijaalmumeet@oaklinelivingltd.com" method="POST" novalidate>
+<input type="hidden" name="_subject" value="New store enquiry – Oakline website"><input type="hidden" name="_next" value="https://oaklinelivingltd.com/?sent=store#contact"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<h3>Start your store</h3>
+<div class="f"><label for="s-name">Full name</label><input id="s-name" name="s-name" required autocomplete="name"><span class="err">Please enter your name.</span></div>
+<div class="f"><label for="s-email">Email</label><input id="s-email" name="s-email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div>
+<div class="f"><label for="s-phone">Phone</label><input id="s-phone" name="s-phone" type="tel" autocomplete="tel"></div>
+<div class="f"><label for="s-store">Do you have a store?</label><select id="s-store" name="s-store"><option>No, starting from zero</option><option>Yes, I have a Shopify store</option><option>Yes, on another platform</option></select></div>
+<div class="f w"><label for="s-sell">What do you want to sell?</label><input id="s-sell" name="s-sell" placeholder="e.g. home décor, pet products, not sure yet"></div>
+<div class="f w"><label for="s-budget">Monthly budget</label><select id="s-budget" name="s-budget"><option>Under £500</option><option>£500 – £1,000</option><option>£1,000 – £3,000</option><option>£3,000+</option></select></div>
+<button class="btn pri" type="submit">Send enquiry</button>
+<div class="ok" role="status"></div>
+</form>
+</div>
+</div></section>
+
 </main>
 
-<footer>
- <div class="fcols">
-  <div><a class="logo" href="#top" style="color:var(--ink);padding:0">OaklineLiving LTD</a><span style="margin-top:10px">Ecommerce growth for Shopify beginners. Registered in England &amp; Wales.</span><span id="freg"></span></div>
-  <div><h4>Services</h4><a href="#services">Store setup</a><a href="#services">Product research</a><a href="#services">Paid social ads</a><a href="#services">Email marketing</a></div>
-  <div><h4>Company</h4><a href="#how">How it works</a><a href="#team">Team</a><a href="#careers">Careers</a><a href="#faq">FAQ</a></div>
-  <div><h4>Contact</h4><div id="fcontact"></div></div>
- </div>
- <div class="copy"><span>© 2026 OaklineLiving LTD. All rights reserved.</span><span>oaklinelivingltd.com</span></div>
-</footer>
+<footer><div class="w">
+<div class="fcols">
+<div><a class="logo" href="#home" style="color:var(--bg);padding:0">OaklineLiving LTD</a><span style="margin-top:8px">Ecommerce growth for Shopify beginners. Registered in England &amp; Wales.</span><span id="freg"></span></div>
+<div><h4>Services</h4><a href="#services">Store setup</a><a href="#services">Product research</a><a href="#services">Paid social ads</a><a href="#services">Email marketing</a></div>
+<div><h4>Company</h4><a href="#results">Results</a><a href="#team">Team</a><a href="#careers">Careers</a><a href="#faq">FAQ</a></div>
+<div><h4>Contact</h4><div id="fcontact"></div></div>
+</div>
+<div class="copy"><span>© 2026 OaklineLiving LTD. All rights reserved.</span><span>oaklinelivingltd.com</span></div>
+</div></footer>
 
 <script src="team-shared.js?v=4"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 </body>
 </html>
