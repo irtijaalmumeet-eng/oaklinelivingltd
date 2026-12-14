@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Store profit calculator</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1433">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--line:#243164;--ink:#eef1ff;--mute:#9aa5d6;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(22px,4vw,30px);margin-bottom:6px}
+h3{margin:18px 0 6px;font-size:17px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button,.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.pri,.btn.pri{background:var(--blue);border-color:var(--blue);font-weight:700}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:#0a1230;width:100%}
+textarea{padding:10px;min-height:90px}
+a{color:var(--teal)}
+code{background:#0a1230;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.pos{color:var(--teal)}.neg{color:var(--red)}.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:20px 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.storebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.storebar select{width:auto;min-width:160px}
+.ranges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ranges button[aria-pressed=true]{background:var(--yel);color:#0b1433;border-color:var(--yel);font-weight:700}
+.custom{display:none;gap:8px;margin-top:8px;flex-wrap:wrap}.custom.on{display:flex}.custom input{width:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--yel);color:#0b1433;padding:10px 16px;border-radius:10px;font-weight:700;display:none;z-index:9;max-width:90vw}
+</style>
+<header class="wrap">
+  <div class="top">
+    <h1 style="font-size:clamp(26px,5vw,40px)">Store profit</h1>
+    <div class="storebar">
+      <select id="storeSel" aria-label="Store"></select>
+      <button id="newStore">+ Store</button>
+    </div>
+  </div>
+  <div class="ranges" id="ranges"></div>
+  <div class="custom" id="custom"><input type="date" id="from" aria-label="From"><input type="date" id="to" aria-label="To"><button id="apply">Apply</button></div>
+</header>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.hero{padding:18px 0 26px}
+.profit{font-size:clamp(48px,12vw,96px)}
+.sub{color:var(--mute);margin-top:6px}
+.flow{margin-top:22px;display:grid;gap:8px}
+.fr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:15px}
+.bar{height:22px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.fr b{text-align:end;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:22px}
+.k{background:var(--panel);border-radius:12px;padding:12px 14px}
+.k span{color:var(--mute);font-size:13px}.k div{font:800 26px/1.15 "Red Hat Display",sans-serif}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:16px;margin-top:18px}
+</style>
+<section class="wrap hero">
+  <div class="mute">Net profit</div>
+  <div class="big profit" id="profit">–</div>
+  <div class="sub" id="sub"></div>
+  <div class="flow" id="flow"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="empty" id="empty" hidden>Start by importing your Shopify orders (step 1 below) and connecting Meta (step 2). Then type in your product costs in the table.</div>
+</section>
+
+<style>
+.band{background:var(--panel);border-block:1px solid var(--line);padding:26px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:end;font-size:14px}
+th{color:var(--mute);font-weight:500}
+th:first-child,td:first-child{text-align:start}
+td input{min-height:38px;width:6.5em;text-align:end}
+td .nm{font-weight:700}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Profit by product</h2>
+    <p class="hint">Type each product's cost and shipping cost per unit. They're saved for this store on this device.</p>
+    <table class="stack"><thead><tr><th>Product</th><th>Units</th><th>Revenue</th><th>Cost / unit</th><th>Ship / unit</th><th>Ad spend</th><th>Profit</th><th>Margin</th><th>ROAS</th><th>Break-even ROAS</th></tr></thead><tbody id="pbody"></tbody></table>
+  </div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;padding:28px 0}
+form.row,.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.row label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.full{grid-column:1/-1}
+.list{display:grid;gap:6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--panel);border-radius:10px;padding:8px 10px;font-size:14px}
+.it button{min-height:36px;padding:0 10px}
+.it select{min-height:36px;font-size:14px}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yel);color:#0b1433;font-weight:800;margin-right:8px;font-size:15px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--yel)}
+details{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+.msg{font-size:14px;margin:6px 0}
+</style>
+<section class="wrap grid2">
+  <div>
+    <h2><span class="step">1</span>Shopify orders</h2>
+    <p class="hint">In Shopify admin go to <b>Orders → Export</b>, pick the dates, choose <b>CSV for Excel, Numbers, or other spreadsheet programs</b>, and drop the file here. Importing again adds new orders and updates old ones, without duplicates.</p>
+    <label class="drop" id="drop" for="csv">Tap to choose or drop orders CSV<input type="file" id="csv" accept=".csv,text/csv" multiple hidden></label>
+    <div class="msg" id="csvmsg"></div>
+    <div class="list" id="imports"></div>
+
+    <h2 style="margin-top:28px"><span class="step">2</span>Meta ads</h2>
+    <p class="hint">Live sync pulls spend per ad per day for the dates you picked, reads each ad's website link and matches it to the product.</p>
+    <div class="row">
+      <label class="full">Access token<input id="mtoken" type="password" autocomplete="off" placeholder="EAAB…"></label>
+      <label class="full">Ad account ID(s), comma separated<input id="macct" placeholder="act_1234567890"></label>
+      <label>API version<input id="mver" value="v26.0"></label>
+      <label style="align-self:end;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="mremember" style="width:22px;min-height:22px" checked> Remember on this device</label>
+      <button class="pri full" id="msync">Sync Meta spend for selected dates</button>
+    </div>
+    <div class="msg" id="mmsg"></div>
+    <details><summary>How to get a token</summary>
+      <p>Open <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener">Graph API Explorer</a>, pick your app (or create a free one in Meta for Developers), add the <code>ads_read</code> permission, and press <b>Generate Access Token</b>. That token lasts about an hour.</p>
+      <p>For one that lasts about 60 days, open the <a href="https://developers.facebook.com/tools/debug/accesstoken/" target="_blank" rel="noopener">Access Token Debugger</a>, paste it, and press <b>Extend Access Token</b>. A <b>System User</b> token from Business Settings doesn't expire.</p>
+      <p>Your ad account ID is in Ads Manager's address bar after <code>act=</code>. The token stays in this browser only and is sent only to Meta (graph.facebook.com).</p>
+    </details>
+    <details><summary>No token? Import a Meta CSV instead</summary>
+      <p>In Ads Manager, open the <b>Ads</b> tab, set <b>Breakdown → By time → Day</b>, add the column <b>Website URL</b> (or <b>Link</b>), then <b>Export table data → CSV</b>. Drop it here:</p>
+      <label class="drop" for="mcsv">Choose Meta CSV<input type="file" id="mcsv" accept=".csv,text/csv" hidden></label>
+    </details>
+
+    <h3>Ad links and their product</h3>
+    <p class="hint">Each link an ad sends people to, matched to a product. Fix any wrong or missing matches here.</p>
+    <div class="list" id="linkmap"></div>
+  </div>
+
+  <div>
+    <h2><span class="step">3</span>Other ad spend</h2>
+    <p class="hint">TikTok, Google or anything else. Paste the product link the ad goes to.</p>
+    <form class="row" id="adf">
+      <label class="full">Ad link<input id="adurl" placeholder="https://yourstore.com/products/…" required></label>
+      <label>Date<input type="date" id="addate" required></label>
+      <label>Spend<input type="number" step="0.01" min="0" id="adamt" required></label>
+      <label>Platform<select id="adplat"><option>TikTok</option><option>Google</option><option>Meta</option><option>Other</option></select></label>
+      <button class="pri" style="align-self:end">Add spend</button>
+    </form>
+    <div class="list" id="adlist"></div>
+
+    <h2 style="margin-top:28px">Settings</h2>
+    <form class="row" id="setf">
+      <label>Currency<input id="cur" maxlength="3"></label>
+      <label>Payment fee %<input type="number" step="0.01" min="0" id="feep"></label>
+      <label>Fixed fee per order<input type="number" step="0.01" min="0" id="feef"></label>
+      <label>VAT included in prices %<input type="number" step="0.1" min="0" id="vat"></label>
+      <label>Other monthly costs (apps, plan)<input type="number" step="0.01" min="0" id="fixedm"></label>
+    </form>
+
+    <h2 style="margin-top:28px">Manual sales</h2>
+    <p class="hint">For sales outside Shopify, or a store you track by hand.</p>
+    <form class="row" id="manf">
+      <label class="full">Product name<input id="mname" required list="plist"></label>
+      <label>Date<input type="date" id="mdate" required></label>
+      <label>Units<input type="number" min="1" step="1" id="munits" required></label>
+      <label>Price per unit<input type="number" min="0" step="0.01" id="mprice" required></label>
+      <button class="pri" style="align-self:end">Add sale</button>
+    </form>
+    <datalist id="plist"></datalist>
+    <div class="list" id="manlist"></div>
+
+    <h2 style="margin-top:28px">Backup</h2>
+    <p class="hint">Everything is saved in this browser. Download a backup to move it to another device.</p>
+    <div class="row">
+      <button id="exp">Download backup</button>
+      <label class="btn" for="imp">Restore backup<input type="file" id="imp" accept=".json" hidden></label>
+      <button id="delStore">Delete this store</button>
+    </div>
+  </div>
+</section>
+
+<style>footer{padding:10px 0 40px;font-size:13px;color:var(--mute)}</style>
+<footer class="wrap">Profit = revenue after discounts and refunds, without VAT, plus shipping charged − product cost − shipping cost − payment fees − ad spend − other monthly costs for the days picked. ROAS = revenue with VAT ÷ ad spend, as ad platforms report it. Break-even ROAS is the ROAS where ad spend uses up all the profit left after product costs and fees. Nothing leaves this browser except the Meta request to graph.facebook.com.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=new Date();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{if(v==null)return 0;const n=parseFloat(String(v).replace(/[^\d.,-]/g,'').replace(/,(?=\d{3}\b)/g,'').replace(',','.'));return isFinite(n)?n:0};
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',3000)}
+
+/* ---------- storage ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Could not save: browser storage is full or blocked');return false}}};
+const blank=()=>({name:'My store',orders:{},costs:{},ads:[],manual:[],map:{},imports:[],meta:{acct:'',ver:'v26.0'},settings:{cur:'EUR',feep:2.9,feef:0.3,vat:0,fixedm:0}});
+let stores=LS.get('pc:stores',null);
+if(!stores||!stores.length){stores=[{id:uid(),name:'My store'}];LS.set('pc:stores',stores)}
+let sid=LS.get('pc:current',stores[0].id);if(!stores.find(s=>s.id===sid))sid=stores[0].id;
+let S;
+function loadStore(){S=Object.assign(blank(),LS.get('pc:s:'+sid,{}));S.settings=Object.assign(blank().settings,S.settings);S.meta=Object.assign(blank().meta,S.meta);LS.set('pc:current',sid)}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>LS.set('pc:s:'+sid,S),300)}
+function saveNow(){clearTimeout(saveT);LS.set('pc:s:'+sid,S)}
+loadStore();
+
+const money=v=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:(S.settings.cur||'EUR').toUpperCase()}).format(v)}catch{return v.toFixed(2)}};
+const pct=v=>isFinite(v)?(v*100).toFixed(1)+'%':'–';
+const x2=v=>isFinite(v)&&v>0?v.toFixed(2)+'×':'–';
+
+/* ---------- product keys & link matching ---------- */
+const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const baseName=s=>{s=String(s||'').trim();const i=s.lastIndexOf(' - ');return i>0?s.slice(0,i).trim():s};
+const handleOf=u=>{const m=String(u||'').match(/\/products\/([^/?#\s]+)/i);return m?decodeURIComponent(m[1]).toLowerCase().replace(/-\d+$/,''):''};
+const linkKey=u=>{const h=handleOf(u);if(h)return 'h:'+h;try{const x=new URL(u);return 'u:'+(x.host+x.pathname).toLowerCase().replace(/\/$/,'')}catch{return 'u:'+String(u||'').toLowerCase().trim()}};
+function productNames(){const set=new Map();for(const o of Object.values(S.orders))for(const it of o.i)set.set(norm(it[0]),it[0]);for(const m of S.manual)set.set(norm(m.name),m.name);for(const k of Object.keys(S.costs))if(!set.has(k)&&S.costs[k]._n)set.set(k,S.costs[k]._n);return set}
+function guess(lk,names){
+  const h=lk.startsWith('h:')?lk.slice(2):lk.slice(2).split('/').pop();
+  const ht=norm(h.replace(/-/g,' ')).split(' ').filter(w=>w.length>1);if(!ht.length)return '';
+  let best='',bs=0;
+  for(const k of names.keys()){const nt=new Set(k.split(' '));let hit=0;for(const w of ht)if(nt.has(w))hit++;const s=hit/ht.length;if(s>bs){bs=s;best=k}}
+  return bs>=0.5?best:'';
+}
+function productFor(lk){if(S.map[lk]!==undefined)return S.map[lk];return guess(lk,productNames())}
+
+/* ---------- ranges ---------- */
+const RANGES=[['today','Today'],['yesterday','Yesterday'],['7','Last 7 days'],['30','Last 30 days'],['month','This month'],['lastmonth','Last month'],['custom','Custom']];
+let range=LS.get('pc:range','7'),from,to;
+function setRange(r){range=r;LS.set('pc:range',r);
+  if(r==='today'){from=to=ymd(today)}
+  else if(r==='yesterday'){from=to=ymd(addD(today,-1))}
+  else if(r==='30'){from=ymd(addD(today,-29));to=ymd(today)}
+  else if(r==='month'){from=ymd(new Date(today.getFullYear(),today.getMonth(),1));to=ymd(today)}
+  else if(r==='lastmonth'){from=ymd(new Date(today.getFullYear(),today.getMonth()-1,1));to=ymd(new Date(today.getFullYear(),today.getMonth(),0))}
+  else if(r==='custom'){from=$('from').value||ymd(addD(today,-6));to=$('to').value||ymd(today)}
+  else {range='7';from=ymd(addD(today,-6));to=ymd(today)}
+  $('custom').classList.toggle('on',range==='custom');
+  $('ranges').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===range));
+}
+$('ranges').innerHTML=RANGES.map(([k,l])=>`<button data-r="${k}" aria-pressed="false">${l}</button>`).join('');
+$('ranges').onclick=e=>{const b=e.target.closest('button');if(!b)return;setRange(b.dataset.r);render()};
+$('from').value=ymd(addD(today,-6));$('to').value=ymd(today);
+$('apply').onclick=()=>{setRange('custom');render()};
+['addate','mdate'].forEach(i=>$(i).value=ymd(today));
+const inRange=d=>d>=from&&d<=to;
+const days=()=>Math.round((new Date(to)-new Date(from))/864e5)+1;
+
+/* ---------- CSV ---------- */
+function parseCSV(t){
+  t=t.replace(/^﻿/,'');
+  const sep=(()=>{const l=t.slice(0,t.indexOf('\n')>0?t.indexOf('\n'):t.length);return (l.match(/;/g)||[]).length>(l.match(/,/g)||[]).length?';':(l.includes('\t')&&!l.includes(',')?'\t':',')})();
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===sep){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  const head=(rows.shift()||[]).map(h=>h.trim());
+  return rows.filter(r=>r.some(x=>x!=='')).map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]??''])));
+}
+const col=(r,...names)=>{for(const n of names){for(const k of Object.keys(r))if(k.toLowerCase()===n.toLowerCase())return r[k]}for(const n of names){for(const k of Object.keys(r))if(k.toLowerCase().startsWith(n.toLowerCase()))return r[k]}return ''};
+
+function importShopify(rows,file){
+  if(!rows.length||!('Lineitem name' in rows[0])&&!Object.keys(rows[0]).some(k=>/lineitem name/i.test(k)))throw new Error('This doesn\'t look like a Shopify orders export (no "Lineitem name" column).');
+  const groups=new Map();
+  for(const r of rows){const n=col(r,'Name');if(!n)continue;if(!groups.has(n))groups.set(n,[]);groups.get(n).push(r)}
+  let added=0,updated=0,cur='';
+  for(const [n,rs] of groups){
+    const f=rs.find(r=>col(r,'Created at'))||rs[0];
+    const d=String(col(f,'Created at')).slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;
+    cur=cur||col(f,'Currency');
+    const items=rs.filter(r=>col(r,'Lineitem name')).map(r=>{const q=num(col(r,'Lineitem quantity'))||1;return [baseName(col(r,'Lineitem name')),q,q*num(col(r,'Lineitem price'))-num(col(r,'Lineitem discount'))]});
+    const gross=items.reduce((s,i)=>s+i[2],0);
+    const subtotalRaw=col(f,'Subtotal');const sub=subtotalRaw!==''?num(subtotalRaw):gross;
+    const k=gross>0?sub/gross:1;
+    items.forEach(i=>i[2]=+(i[2]*k).toFixed(2));
+    const o={d,cx:!!String(col(f,'Cancelled at')).trim(),sh:num(col(f,'Shipping')),rf:num(col(f,'Refunded Amount')),i:items};
+    if(S.orders[n])updated++;else added++;
+    S.orders[n]=o;
+  }
+  if(cur&&!S._curSet){S.settings.cur=cur;S._curSet=true;applySettings()}
+  const ds=[...groups.values()].map(rs=>String(col(rs[0],'Created at')).slice(0,10)).filter(Boolean).sort();
+  S.imports.unshift({f:file,at:ymd(new Date()),n:groups.size,from:ds[0]||'',to:ds[ds.length-1]||''});S.imports=S.imports.slice(0,8);
+  return {added,updated};
+}
+async function readFiles(files,fn){
+  for(const file of files){try{const t=await file.text();fn(parseCSV(t),file.name)}catch(e){$('csvmsg').innerHTML=`<span class="neg">${esc(file.name)}: ${esc(e.message)}</span>`;return}}
+}
+$('csv').onchange=async e=>{let A=0,U=0;await readFiles(e.target.files,(rows,f)=>{const r=importShopify(rows,f);A+=r.added;U+=r.updated});if(A||U){$('csvmsg').innerHTML=`<span class="pos">Imported ${A} new orders, updated ${U}.</span>`;saveNow();render()}e.target.value=''};
+const drop=$('drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',async e=>{let A=0,U=0;await readFiles(e.dataTransfer.files,(rows,f)=>{const r=importShopify(rows,f);A+=r.added;U+=r.updated});if(A||U){$('csvmsg').innerHTML=`<span class="pos">Imported ${A} new orders, updated ${U}.</span>`;saveNow();render()}});
+
+/* Meta CSV */
+$('mcsv').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const rows=parseCSV(await file.text());
+    let n=0;const newAds=[];
+    for(const r of rows){
+      const spend=num(col(r,'Amount spent','Amount Spent','Spend'));if(!spend)continue;
+      const d=String(col(r,'Day','Reporting starts','Date')).slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;
+      const url=col(r,'Website URL','Link','Link (ad settings)','Destination URL','URL')||('ad:'+col(r,'Ad name','Ad Name'));
+      newAds.push({id:uid(),date:d,url,lk:url.startsWith('ad:')?'a:'+url.slice(3).toLowerCase():linkKey(url),amt:spend,plat:'Meta',src:'csv',name:col(r,'Ad name','Ad Name')});n++;
+    }
+    if(!n)throw new Error('No rows with a day and an amount spent. Use Breakdown → By time → Day.');
+    const days=new Set(newAds.map(a=>a.date));
+    S.ads=S.ads.filter(a=>!(a.plat==='Meta'&&a.src!=='manual'&&days.has(a.date)));
+    S.ads.push(...newAds);saveNow();render();
+    $('mmsg').innerHTML=`<span class="pos">Imported ${n} Meta rows from the CSV. Spend already saved for those days was replaced.</span>`;
+  }catch(err){$('mmsg').innerHTML=`<span class="neg">${esc(err.message)}</span>`}
+  e.target.value='';
+};
+
+/* ---------- Meta API ---------- */
+let token='';try{token=sessionStorage.getItem('pc:mt:'+sid)||localStorage.getItem('pc:mt:'+sid)||''}catch{}
+$('mtoken').value=token;$('macct').value=S.meta.acct||'';$('mver').value=S.meta.ver||'v26.0';
+async function gget(url){
+  const r=await fetch(url);let j;try{j=await r.json()}catch{throw new Error('Meta returned an unreadable reply ('+r.status+')')}
+  if(j.error)throw new Error(j.error.message+(j.error.code===190?' — the token has expired or is invalid; make a new one.':''));
+  return j;
+}
+async function gall(url,max=50){let out=[],n=0;while(url&&n++<max){const j=await gget(url);out=out.concat(j.data||[]);url=j.paging&&j.paging.next}return out}
+function creativeLink(c){
+  if(!c)return '';const o=c.object_story_spec||{};
+  return c.link_url||o.link_data?.link||o.video_data?.call_to_action?.value?.link||o.link_data?.child_attachments?.[0]?.link||o.template_data?.link||c.asset_feed_spec?.link_urls?.[0]?.website_url||c.template_url||'';
+}
+$('msync').onclick=async()=>{
+  const tk=$('mtoken').value.trim(),ver=($('mver').value.trim()||'v26.0').replace(/^(?!v)/,'v');
+  const accts=$('macct').value.split(/[\s,]+/).map(a=>a.trim()).filter(Boolean).map(a=>a.startsWith('act_')?a:'act_'+a.replace(/\D/g,''));
+  if(!tk||!accts.length){$('mmsg').innerHTML='<span class="neg">Add a token and at least one ad account ID.</span>';return}
+  S.meta.acct=accts.join(', ');S.meta.ver=ver;$('macct').value=S.meta.acct;
+  try{sessionStorage.setItem('pc:mt:'+sid,tk);if($('mremember').checked)localStorage.setItem('pc:mt:'+sid,tk);else localStorage.removeItem('pc:mt:'+sid)}catch{}
+  const b=$('msync');b.disabled=true;b.textContent='Syncing…';$('mmsg').textContent='';
+  try{
+    const base='https://graph.facebook.com/'+encodeURIComponent(ver)+'/';
+    const tr=encodeURIComponent(JSON.stringify({since:from,until:to}));
+    let total=0,rows=0,fresh=[];
+    for(const a of accts){
+      $('mmsg').textContent='Reading spend for '+a+'…';
+      const ins=await gall(`${base}${a}/insights?level=ad&fields=ad_id,ad_name,spend,account_currency&time_range=${tr}&time_increment=1&limit=500&access_token=${encodeURIComponent(tk)}`);
+      const ids=[...new Set(ins.filter(i=>+i.spend>0).map(i=>i.ad_id))];
+      const links={};
+      for(let i=0;i<ids.length;i+=50){
+        $('mmsg').textContent=`Reading ad links (${Math.min(i+50,ids.length)}/${ids.length})…`;
+        const j=await gget(`${base}?ids=${ids.slice(i,i+50).join(',')}&fields=name,creative{link_url,object_story_spec,asset_feed_spec{link_urls},template_url}&access_token=${encodeURIComponent(tk)}`);
+        for(const [id,ad] of Object.entries(j))links[id]=creativeLink(ad.creative);
+      }
+      for(const i of ins){const s=+i.spend;if(!s)continue;const url=links[i.ad_id]||'';
+        fresh.push({id:uid(),date:i.date_start,url:url||('ad:'+i.ad_name),lk:url?linkKey(url):'a:'+String(i.ad_name||i.ad_id).toLowerCase(),amt:s,plat:'Meta',src:'api',acct:a,name:i.ad_name});total+=s;rows++}
+      if(ins[0]?.account_currency&&ins[0].account_currency!==(S.settings.cur||'').toUpperCase())$('mmsg').dataset.cur=ins[0].account_currency;
+    }
+    S.ads=S.ads.filter(x=>!(x.plat==='Meta'&&x.src!=='manual'&&inRange(x.date)&&(x.src==='csv'||accts.includes(x.acct))));
+    S.ads.push(...fresh);saveNow();render();
+    const cw=$('mmsg').dataset.cur?` Note: the ad account is in ${esc($('mmsg').dataset.cur)} and the store is in ${esc(S.settings.cur)}.`:'';
+    $('mmsg').innerHTML=`<span class="pos">Synced ${rows} ad-days, ${esc(money(total))} spend, ${esc(from)} → ${esc(to)}.</span>${cw}`;
+    delete $('mmsg').dataset.cur;
+  }catch(err){
+    $('mmsg').innerHTML=`<span class="neg">${esc(err.message||'Could not reach Meta.')}</span>`;
+  }finally{b.disabled=false;b.textContent='Sync Meta spend for selected dates'}
+};
+
+/* ---------- calc ---------- */
+function calc(){
+  const st=S.settings,vatF=1+(+st.vat||0)/100;const rows={};
+  const R=(k,name)=>rows[k]||(rows[k]={k,title:name||k,units:0,gross:0,orders:0,ads:0});
+  let orders=0,shipInc=0,refund=0;
+  for(const o of Object.values(S.orders)){if(o.cx||!inRange(o.d))continue;orders++;
+    const base=o.i.reduce((s,i)=>s+i[2],0)+o.sh,keep=base>0?Math.max(0,1-o.rf/base):1;
+    shipInc+=o.sh*keep;refund+=o.rf;
+    const seen=new Set();for(const [n,q,v] of o.i){const k=norm(n);const r=R(k,n);r.units+=q;r.gross+=v*keep;if(!seen.has(k)){r.orders++;seen.add(k)}}}
+  for(const m of S.manual)if(inRange(m.date)){const r=R(norm(m.name),m.name);r.units+=+m.units;r.gross+=m.units*m.price;r.orders++;orders++}
+  let unmatched=0;
+  for(const a of S.ads)if(inRange(a.date)){const p=productFor(a.lk);if(p){R(p,productNames().get(p)||p).ads+=+a.amt}else{R('~unmatched','Ads not matched to a product').ads+=+a.amt;unmatched+=+a.amt}}
+  const T={rev:0,cogs:0,ship:0,fees:0,ads:0,units:0,gross:0};
+  const list=Object.values(rows).map(r=>{
+    const c=S.costs[r.k]||{};
+    const rf=0;
+    const rev=r.gross/vatF;
+    const cogs=r.units*(+c.cost||0),ship=r.units*(+c.ship||0);
+    const fees=r.gross*(+st.feep||0)/100+r.orders*(+st.feef||0);
+    const contrib=rev-cogs-ship-fees,profit=contrib-r.ads;
+    T.rev+=rev;T.cogs+=cogs;T.ship+=ship;T.fees+=fees;T.ads+=r.ads;T.units+=r.units;T.gross+=r.gross-rf;
+    return {...r,rev,cogs,ship,fees,profit,margin:rev?profit/rev:NaN,roas:r.ads?(r.gross-rf)/r.ads:NaN,be:contrib>0?(r.gross-rf)/contrib:NaN,c,missing:r.units>0&&!(+c.cost)};
+  }).sort((a,b)=>(a.k==='~unmatched')-(b.k==='~unmatched')||(b.gross+b.ads)-(a.gross+a.ads)||a.title.localeCompare(b.title));
+  T.shipInc=shipInc/vatF;T.rev+=T.shipInc;T.gross+=shipInc;
+  T.fees+=shipInc*(+st.feep||0)/100;
+  T.fixed=(+st.fixedm||0)*12/365*days();
+  T.orders=orders;T.profit=T.rev-T.cogs-T.ship-T.fees-T.ads-T.fixed;T.unmatched=unmatched;
+  return {list,T};
+}
+
+/* ---------- render ---------- */
+function render(){
+  setRange(range);
+  const {list,T}=calc();
+  $('profit').textContent=money(T.profit);$('profit').className='big profit '+(T.profit>=0?'pos':'neg');
+  const missing=list.filter(r=>r.missing).length;
+  $('sub').textContent=`${S.name} · ${from===to?from:from+' → '+to} · ${T.orders} orders · ${T.units} units`+(missing?` · ${missing} product${missing>1?'s':''} missing a cost`:'');
+  const max=Math.max(T.rev,T.ads+T.cogs,1);
+  const flow=[['Revenue',T.rev,'var(--teal)'],['Product cost',-T.cogs,'var(--blue)'],['Shipping cost',-T.ship,'var(--blue)'],['Payment fees',-T.fees,'var(--blue)'],['Ad spend',-T.ads,'var(--yel)'],['Other costs',-T.fixed,'var(--mute)'],['Net profit',T.profit,T.profit>=0?'var(--teal)':'var(--red)']];
+  $('flow').innerHTML=flow.map(([l,v,c])=>`<div class="fr"><span>${l}</span><div class="bar"><i style="width:${Math.min(100,Math.abs(v)/max*100)}%;background:${c}"></i></div><b>${esc(money(v))}</b></div>`).join('');
+  const contrib=T.rev-T.cogs-T.ship-T.fees;
+  $('kpis').innerHTML=[['Margin',pct(T.rev?T.profit/T.rev:NaN)],['ROAS',x2(T.ads?T.gross/T.ads:NaN)],['Break-even ROAS',x2(contrib>0?T.gross/contrib:NaN)],['Ad cost per order',T.ads&&T.orders?money(T.ads/T.orders):'–'],['Profit per order',T.orders?money(T.profit/T.orders):'–']].map(([a,b])=>`<div class="k"><span>${a}</span><div>${esc(b)}</div></div>`).join('');
+  $('empty').hidden=!!(Object.keys(S.orders).length||S.manual.length||S.ads.length);
+  $('pbody').innerHTML=list.length?list.map(r=>r.k==='~unmatched'?`<tr><td><span class="nm neg">${esc(r.title)}</span><br><span class="mute">Match them under “Ad links”</span></td><td></td><td></td><td></td><td></td><td>${esc(money(r.ads))}</td><td class="neg"><b>${esc(money(-r.ads))}</b></td><td></td><td></td><td></td></tr>`:`<tr data-k="${esc(r.k)}"><td><span class="nm">${esc(r.title)}</span></td><td>${r.units}</td><td>${esc(money(r.rev))}</td><td><input type="number" step="0.01" min="0" inputmode="decimal" data-f="cost" value="${esc(r.c.cost??'')}" aria-label="Cost per unit for ${esc(r.title)}"${r.missing?' style="border-color:var(--yel)"':''}></td><td><input type="number" step="0.01" min="0" inputmode="decimal" data-f="ship" value="${esc(r.c.ship??'')}" aria-label="Shipping per unit for ${esc(r.title)}"></td><td>${esc(money(r.ads))}</td><td class="${r.profit>=0?'pos':'neg'}"><b>${esc(money(r.profit))}</b></td><td>${pct(r.margin)}</td><td>${x2(r.roas)}</td><td>${x2(r.be)}</td></tr>`).join(''):`<tr><td colspan="10" class="mute">No sales or ad spend in these dates.</td></tr>`;
+  const names=productNames();
+  $('plist').innerHTML=[...names.values()].map(n=>`<option value="${esc(n)}">`).join('');
+  // link map
+  const links=new Map();for(const a of S.ads){const e=links.get(a.lk)||{url:a.url,name:a.name,amt:0,all:0};e.all+=+a.amt;if(inRange(a.date))e.amt+=+a.amt;links.set(a.lk,e)}
+  const opts=[...names.entries()].sort((a,b)=>a[1].localeCompare(b[1]));
+  $('linkmap').innerHTML=[...links.entries()].sort((a,b)=>b[1].amt-a[1].amt).slice(0,60).map(([lk,e])=>{const p=productFor(lk);const auto=S.map[lk]===undefined&&p;const label=e.url.startsWith('ad:')?'Ad: '+e.url.slice(3):e.url;
+    return `<div class="it" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><span style="overflow-wrap:anywhere"><b>${esc(label.replace(/^https?:\/\//,'').slice(0,80))}</b><br><span class="mute">${esc(money(e.amt))} in these dates${auto?' · matched automatically':''}</span></span><select data-lk="${esc(lk)}" aria-label="Product for this link"><option value="">— not matched —</option>${opts.map(([k,n])=>`<option value="${esc(k)}"${k===p?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`}).join('')||'<div class="mute">No ad links yet. Sync Meta or add spend.</div>';
+  $('adlist').innerHTML=S.ads.filter(a=>a.src==='manual'&&inRange(a.date)).sort((a,b)=>b.date.localeCompare(a.date)).map(a=>`<div class="it"><span><b>${esc(names.get(productFor(a.lk))||a.url)}</b><br><span class="mute">${esc(a.date)} · ${esc(a.plat)}</span></span><b>${esc(money(+a.amt))}</b><button data-del-ad="${esc(a.id)}" aria-label="Delete">✕</button></div>`).join('')||'<div class="mute">No manual ad spend in these dates.</div>';
+  $('manlist').innerHTML=S.manual.filter(m=>inRange(m.date)).map(m=>`<div class="it"><span><b>${esc(m.name)}</b><br><span class="mute">${esc(m.date)} · ${m.units} × ${esc(money(+m.price))}</span></span><b>${esc(money(m.units*m.price))}</b><button data-del-man="${esc(m.id)}" aria-label="Delete">✕</button></div>`).join('')||'<div class="mute">No manual sales in these dates.</div>';
+  $('imports').innerHTML=S.imports.length?`<div class="mute" style="font-size:13px">${Object.keys(S.orders).length} orders saved. Recent imports:</div>`+S.imports.slice(0,4).map(i=>`<div class="it" style="grid-template-columns:1fr auto"><span>${esc(i.f)}<br><span class="mute">${esc(i.n)} orders · ${esc(i.from)} → ${esc(i.to)}</span></span><span class="mute">${esc(i.at)}</span></div>`).join(''):'';
+  $('storeSel').innerHTML=stores.map(s=>`<option value="${esc(s.id)}"${s.id===sid?' selected':''}>${esc(s.name)}</option>`).join('');
+}
+
+/* ---------- events ---------- */
+let rT=null;
+$('pbody').addEventListener('input',e=>{
+  const i=e.target.closest('input');if(!i)return;const tr=i.closest('tr'),k=tr.dataset.k;
+  S.costs[k]=Object.assign({},S.costs[k],{[i.dataset.f]:i.value===''?'':+i.value,_n:tr.querySelector('.nm').textContent});save();
+  clearTimeout(rT);rT=setTimeout(()=>{const a=document.activeElement,f=a?.dataset?.f,kk=a?.closest?.('tr')?.dataset.k;render();if(f&&kk){const el=document.querySelector(`tr[data-k="${CSS.escape(kk)}"] input[data-f="${f}"]`);if(el){el.focus();try{const v=el.value;el.value='';el.value=v}catch{}}}},800);
+});
+$('linkmap').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;S.map[s.dataset.lk]=s.value;save();render()});
+$('adf').onsubmit=e=>{e.preventDefault();const url=$('adurl').value.trim();S.ads.push({id:uid(),url,lk:linkKey(url),date:$('addate').value,amt:+$('adamt').value,plat:$('adplat').value,src:'manual'});$('adamt').value='';save();render();toast('Spend added')};
+$('manf').onsubmit=e=>{e.preventDefault();S.manual.push({id:uid(),name:$('mname').value.trim(),date:$('mdate').value,units:+$('munits').value,price:+$('mprice').value});$('munits').value='';$('mprice').value='';save();render();toast('Sale added')};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-del-ad]'),m=e.target.closest('[data-del-man]');if(a){S.ads=S.ads.filter(x=>x.id!==a.dataset.delAd);save();render()}if(m){S.manual=S.manual.filter(x=>x.id!==m.dataset.delMan);save();render()}});
+function applySettings(){for(const k of ['cur','feep','feef','vat','fixedm'])$(k).value=S.settings[k]??''}
+$('setf').addEventListener('input',e=>{const k=e.target.id;S.settings[k]=k==='cur'?e.target.value.toUpperCase():(e.target.value===''?0:+e.target.value);save();clearTimeout(rT);rT=setTimeout(render,400)});
+
+/* stores */
+function switchStore(id){saveNow();sid=id;loadStore();applySettings();let t='';try{t=sessionStorage.getItem('pc:mt:'+sid)||localStorage.getItem('pc:mt:'+sid)||''}catch{}$('mtoken').value=t;$('macct').value=S.meta.acct||'';$('mver').value=S.meta.ver||'v26.0';$('mmsg').textContent='';$('csvmsg').textContent='';render()}
+$('storeSel').onchange=e=>switchStore(e.target.value);
+$('newStore').onclick=()=>{
+  const box=$('newbox');if(box){box.remove();return}
+  const d=document.createElement('form');d.id='newbox';d.className='row';d.style.cssText='margin-top:10px;max-width:520px';
+  d.innerHTML='<label class="full">New store name<input id="nsname" required></label><button class="pri">Create</button><button type="button" id="nscancel">Cancel</button>';
+  document.querySelector('header').appendChild(d);$('nsname').focus();
+  $('nscancel').onclick=()=>d.remove();
+  d.onsubmit=e=>{e.preventDefault();const id=uid(),name=$('nsname').value.trim()||'Store';stores.push({id,name});LS.set('pc:stores',stores);LS.set('pc:s:'+id,Object.assign(blank(),{name}));d.remove();switchStore(id);toast('Store created')};
+};
+$('delStore').onclick=()=>{
+  const b=$('delStore');
+  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to delete “'+S.name+'”';b.style.borderColor='var(--red)';setTimeout(()=>{b.dataset.armed='';b.textContent='Delete this store';b.style.borderColor=''},4000);return}
+  try{localStorage.removeItem('pc:s:'+sid);localStorage.removeItem('pc:mt:'+sid)}catch{}
+  stores=stores.filter(s=>s.id!==sid);if(!stores.length)stores=[{id:uid(),name:'My store'}];LS.set('pc:stores',stores);b.dataset.armed='';b.textContent='Delete this store';b.style.borderColor='';switchStore(stores[0].id);toast('Store deleted');
+};
+$('exp').onclick=()=>{saveNow();const data={v:1,stores:stores.map(s=>({...s,data:LS.get('pc:s:'+s.id,{})}))};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='profit-backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove()};
+$('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.stores)throw 0;for(const s of d.stores){if(!stores.find(x=>x.id===s.id))stores.push({id:s.id,name:s.name});LS.set('pc:s:'+s.id,s.data)}LS.set('pc:stores',stores);switchStore(d.stores[0].id);toast('Backup restored')}catch{toast('That file is not a backup from this tool')}e.target.value=''};
+
+/* store name follows the selector label */
+const nameSync=()=>{const s=stores.find(x=>x.id===sid);if(s&&S.name!==s.name)S.name=s.name};
+nameSync();applySettings();setRange(range);render();
+}
+</script>
+</body>
+</html>
