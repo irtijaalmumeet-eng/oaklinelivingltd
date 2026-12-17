@@ -72,7 +72,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .search{margin:14px 6px 6px;height:44px;border-radius:22px;background:rgba(255,255,255,.88);color:#333;display:flex;align-items:center;gap:10px;padding:0 16px}
 .search input{flex:1;border:0;background:none;font:16px Roboto;color:#222;outline:0}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px;margin-top:auto;padding:10px 0}
-.land .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.land .grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 6px;margin-top:10px}
+.land #home{padding:34px 48px 52px}
+.land .wclock{padding:6px 8px 0}.land .wclock b{font-size:40px}
+.land .search{margin:8px 6px 4px}
+.land .dock{display:none}
+.land #lock{padding:36px 20px 52px}.land #lock>b{font-size:52px;margin-top:4px}.land #lock .notif{margin-top:12px}
 .app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .app i{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:transform .15s}
 .app:active i{transform:scale(.9)}
@@ -95,7 +100,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 /* overlays */
 #lock{z-index:40;color:#fff;display:flex;flex-direction:column;align-items:center;padding:70px 20px 70px;transition:transform .35s,opacity .35s;cursor:grab;touch-action:none}
 #lock.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
-#lock b{font:500 76px/1 Outfit,sans-serif;letter-spacing:-2px;margin-top:20px}
+#lock>b{font:500 76px/1 Outfit,sans-serif;letter-spacing:-2px;margin-top:20px}
 #lock .d{font-size:16px;margin-top:8px}
 #lock .hint{margin-top:auto;font-size:13px;opacity:.9;animation:bob 1.6s infinite}
 #lock .notif{margin-top:30px;width:100%;max-width:300px;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);border-radius:18px;padding:12px 14px;font-size:13px}
