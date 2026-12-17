@@ -63,7 +63,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .nav svg{width:20px;height:20px}
 .layer{position:absolute;inset:0}
 /* home */
-#home{padding:40px 14px 56px;display:flex;flex-direction:column;color:#fff;transition:transform .25s,opacity .25s}
+#home{padding:40px 14px 56px;overflow-y:auto;display:flex;flex-direction:column;color:#fff;transition:transform .25s,opacity .25s}
+#apps{pointer-events:none}
 #home.away{transform:scale(.94);opacity:0;pointer-events:none}
 .wclock{padding:18px 8px 8px;text-shadow:0 1px 4px rgba(0,0,0,.25)}
 .wclock b{display:block;font:500 56px/1 Outfit,sans-serif;letter-spacing:-1px}
@@ -235,7 +236,7 @@ const $=s=>document.querySelector(s), scr=$('#scr');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MODELS=[{n:'Pixel',w:360,h:780},{n:'Compact',w:330,h:690},{n:'Tablet',w:600,h:880}];
 const WALLS=['linear-gradient(160deg,#1a73e8,#7b2ff7 55%,#f107a3)','linear-gradient(170deg,#0f9b58,#0b3d2e)','linear-gradient(165deg,#ff8a00,#e52e71)','linear-gradient(180deg,#0b1d3a,#1c3f74 60%,#f2a65a)','radial-gradient(circle at 30% 20%,#ffd36e,#ff6a3d 45%,#3d1e6d)','linear-gradient(160deg,#232526,#414345)','linear-gradient(160deg,#00c6ff,#0072ff)','linear-gradient(160deg,#f5d0c5,#b06ab3)'];
-const DEF=()=>({wall:0,dark:true,bright:100,model:0,land:false,notes:[{id:1,t:'Welcome',b:'This is your private notes app. Tap + to add a note.',ts:Date.now()}],qs:{wifi:true,bt:false,flash:false,air:false,dnd:false,loc:true}});
+const DEF=()=>({links:[{id:'wa',n:'WhatsApp',u:'https://web.whatsapp.com/',c:'#1fa855',k:'wa'},{id:'fb',n:'Facebook',u:'https://www.facebook.com/',c:'#1b66d6',k:'fb'},{id:'ga',n:'Analytics',u:'https://analytics.google.com/',c:'#e37400',k:'ga'}],wall:0,dark:true,bright:100,model:0,land:false,notes:[{id:1,t:'Welcome',b:'This is your private notes app. Tap + to add a note.',ts:Date.now()}],qs:{wifi:true,bt:false,flash:false,air:false,dnd:false,loc:true}});
 let S=DEF();
 let unlocked=false,power=true,cur=null,open=[],apps={},batt=86,user=null,fails=0,waitUntil=0,lastAct=Date.now();
 const IDLE=5*60*1000;
@@ -261,7 +262,11 @@ torch:'M8 3h8v4l-2 3v11h-4V10L8 7z',
 air:'M2 13l8-2V5a2 2 0 0 1 4 0v6l8 2v2l-8-1v4l2 2v1l-4-1-4 1v-1l2-2v-4l-8 1z',
 moon:'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z',
 loc:'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 9h.01',
-srch:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4'
+srch:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
+add:'M12 5v14M5 12h14',
+wa:'M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5',
+fb:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a2.5 2.5 0 1 0 0-5M17 14.5a5 5 0 0 1 4 5.5',
+ga:'M5 20v-7M12 20V4M19 20v-10'
 };
 const ico=(k,c='')=>`<svg viewBox="0 0 24 24" ${c}><path d="${P[k]}"/></svg>`;
 
@@ -275,22 +280,35 @@ const A=[
 {id:'gal',n:'Gallery',c:'#a142f4',f:gallery},
 {id:'paint',n:'Paint',c:'#e8710a',f:paint},
 {id:'snake',n:'Snake',c:'#12b5cb',f:snake},
-{id:'set',n:'Settings',c:'#3c4043',f:settings}
+{id:'set',n:'Settings',c:'#3c4043',f:settings},
+{id:'add',n:'Add app',c:'#5f6368',f:addApp}
 ];
 const byId=Object.fromEntries(A.map(a=>[a.id,a]));
 const tile=a=>`<button class="app" data-open="${a.id}"><i style="background:${a.c}">${ico(a.id)}</i><span>${a.n}</span></button>`;
+const letter=n=>`<b style="color:#fff;font:600 24px Outfit,sans-serif">${esc((n.trim()[0]||'?').toUpperCase())}</b>`;
+const ltile=l=>`<button class="app" data-link="${esc(l.id)}"><i style="background:${l.c}">${l.k&&P[l.k]?ico(l.k):letter(l.n)}</i><span>${esc(l.n)}</span></button>`;
+const host=u=>{try{return new URL(u).hostname}catch(e){return u}};
+function openLink(l){
+  let w=null;const W=420,Ht=Math.max(500,Math.min(860,(screen.availHeight||900)-40));
+  try{w=window.open(l.u,'app_'+l.id,`popup,width=${W},height=${Ht},left=${Math.max(0,screenX+outerWidth-W-30)},top=${Math.max(0,screenY+40)}`)}catch(e){}
+  if(w){try{w.opener=null;w.focus()}catch(e){}toast(l.n+' opened in its own window')}
+  else toast('Allow pop-ups for this site to open '+l.n);
+}
 
 /* ---------- home ---------- */
 function renderHome(q=''){
-  const list=A.filter(a=>a.n.toLowerCase().includes(q.toLowerCase()));
+  const f=x=>x.n.toLowerCase().includes(q.toLowerCase());
+  const list=[...A.filter(a=>a.id!=='add'&&f(a)).map(tile),...(S.links||[]).filter(f).map(ltile),...(f(byId.add)?[tile(byId.add)]:[])];
   $('#home').innerHTML=`<div class="wclock"><b id="hTime"></b><span id="hDate"></span></div>
   <label class="search">${ico('srch','width="20" height="20" fill="none" stroke="#555" stroke-width="2"')}<input id="hq" placeholder="Search apps" value="${esc(q)}" autocomplete="off"></label>
-  <div class="grid">${list.map(tile).join('')||'<p style="grid-column:1/-1;text-align:center">No apps found</p>'}</div>
+  <div class="grid">${list.join('')||'<p style="grid-column:1/-1;text-align:center">No apps found</p>'}</div>
   <div class="dock">${['phone','notes','clock','set'].map(i=>tile(byId[i])).join('')}</div>`;
   tick();
   const i=$('#hq');i.oninput=()=>{const p=i.selectionStart;renderHome(i.value);const n=$('#hq');n.focus();n.setSelectionRange(p,p)};
 }
-$('#home').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openApp(b.dataset.open)});
+$('#home').addEventListener('click',e=>{
+  const l=e.target.closest('[data-link]');if(l){const x=(S.links||[]).find(k=>k.id===l.dataset.link);if(x)openLink(x);return}
+  const b=e.target.closest('[data-open]');if(b)openApp(b.dataset.open)});
 
 /* ---------- window manager ---------- */
 function openApp(id){
@@ -676,6 +694,29 @@ function settings(el){
     q('#so').onclick=signOut;
     q('#da').onclick=()=>{const b=q('#da');if(!b.dataset.c){b.dataset.c=1;b.textContent='Tap again';return}const U=users();delete U[user];setUsers(U);try{localStorage.removeItem('phoneSim:'+user);localStorage.removeItem('phoneSnake:'+user)}catch(e){}toast('Account deleted');signOut()};
     q('#rs').onclick=()=>{if(q('#rs').dataset.c){try{localStorage.removeItem('phoneSim:'+user)}catch(e){}S.notes=[];S.wall=0;S.dark=true;S.bright=100;save();applyAll();killApp('notes');toast('Phone reset');r()}else{q('#rs').dataset.c=1;q('#rs').textContent='Tap again';}};
+  }
+  r();return{show:r};
+}
+
+function addApp(el){
+  const PAL=['#1fa855','#1b66d6','#e37400','#d93025','#a142f4','#12b5cb','#c2185b','#5f6368'];
+  const fld='font-size:16px;padding:12px 14px;border-radius:12px;background:var(--card)';
+  function norm(v){let u=v.trim();if(!u)return null;if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);if(!/^https?:$/.test(x.protocol)||!x.hostname.includes('.'))return null;return x.href}catch(e){return null}}
+  function r(){
+    const L=S.links||[];
+    el.innerHTML=hd('Add app')+`<div class="body"><p style="color:var(--mu);font-size:13px;margin:0 0 10px">Add any website as an app icon. It opens in its own phone-sized window, where you sign in to the site as usual.</p>
+    <form id="lf" class="ned" style="flex:none;gap:8px" novalidate><input id="ln" placeholder="App name, e.g. Instagram" maxlength="20" style="${fld}" aria-label="App name"><input id="lu" placeholder="Website, e.g. instagram.com" inputmode="url" autocapitalize="off" spellcheck="false" style="${fld}" aria-label="Website address"><div class="err" id="le" style="color:#d93025"></div><button class="pill" type="submit">Add to home screen</button></form>
+    <div class="sec">Your web apps</div>${L.map(l=>`<div class="set"><span style="display:flex;gap:10px;align-items:center"><i style="width:38px;height:38px;flex:none;border-radius:12px;background:${l.c};display:grid;place-items:center">${l.k&&P[l.k]?ico(l.k,'width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"'):letter(l.n).replace('24px','17px')}</i><span>${esc(l.n)}<small>${esc(host(l.u))}</small></span></span><span style="display:flex;gap:6px"><button class="ghost" data-go="${esc(l.id)}">Open</button><button class="ghost" data-rm="${esc(l.id)}" aria-label="Remove ${esc(l.n)}">✕</button></span></div>`).join('')||'<p style="color:var(--mu)">No web apps yet</p>'}</div>`;
+    const q=s=>el.querySelector(s);
+    q('#lf').onsubmit=e=>{e.preventDefault();const n=q('#ln').value.trim(),u=norm(q('#lu').value);
+      if(!n)return q('#le').textContent='Give the app a name.';
+      if(!u)return q('#le').textContent='Enter a website address, like instagram.com';
+      S.links=[...L,{id:'l'+Date.now(),n,u,c:PAL[L.length%PAL.length]}];save();renderHome();toast(n+' added to home screen');r()};
+    el.querySelector('.body').addEventListener('click',e=>{
+      const g=e.target.closest('[data-go]');if(g){const x=L.find(k=>k.id===g.dataset.go);if(x)openLink(x);return}
+      const b=e.target.closest('[data-rm]');if(!b)return;
+      if(!b.dataset.c){b.dataset.c=1;b.textContent='Remove?';return}
+      S.links=L.filter(k=>k.id!==b.dataset.rm);save();renderHome();toast('App removed');r()});
   }
   r();return{show:r};
 }
